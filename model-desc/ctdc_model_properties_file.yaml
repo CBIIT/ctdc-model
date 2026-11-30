@@ -2062,7 +2062,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '2003878'
-        Value: Frequency
+        Value: Agent Administered Frequency
         Version: '4'
         Tags:
           Provenance: CTDC
@@ -2111,7 +2111,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '13383448'
-        Value: Disease Response Assessment
+        Value: Disease Response Assessment Outcome
         Version: '1'
         Tags:
           Provenance: CMB
@@ -2157,7 +2157,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17482964'
-        Value: Subject Enrollment To Response
+        Value: Subject Enrollment To Response Count
         Version: '1'
         Tags:
           Provenance: CMB
@@ -2170,7 +2170,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17031493'
-        Value: Subject Enrollment To Date of Best Response
+        Value: Subject Enrollment To Date of Best Response Count
         Version: '1'
         Tags:
           Provenance: CMB
@@ -2183,7 +2183,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '14737565'
-        Value: Therapeutic Procedure Performed
+        Value: Therapeutic Procedure Performed Type
         Version: '1'
         Tags:
           Provenance: CTDC
@@ -2205,7 +2205,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17384454'
-        Value: Treatment Targeting Therapy
+        Value: Treatment Targeting Therapy Category
         Version: '1'
         Tags:
           Provenance: CTDC
@@ -2222,7 +2222,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16391087'
-        Value: Subject Off Treatment
+        Value: Subject Off Treatment Indicator
         Version: '1'
         Tags:
           Provenance: CIDC-CIMAC
@@ -2239,7 +2239,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '13362265'
-        Value: Subject Off Protocol Therapy
+        Value: Subject Off Protocol Therapy Reason
         Version: '1'
         Tags:
           Provenance: CIDC-CIMAC
@@ -2278,7 +2278,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '13482826'
-        Value: Treatment Protocol Agent Total Dose Intended
+        Value: Treatment Protocol Agent Total Dose Intended Float
         Version: '1'
         Tags:
           Provenance: CIDC-CIMAC
@@ -2291,7 +2291,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '2321160'
-        Value: Agent Dose Unit of Measure Name
+        Value: Agent Administration Dose Unit of Measure Name
         Version: '4'
         Tags:
           Provenance: CIDC-CIMAC
@@ -2304,7 +2304,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17221516'
-        Value: Treatment Dose Modification
+        Value: Treatment Dose Modification Indicator
         Version: '1'
         Tags:
           Provenance: CIDC-CIMAC
@@ -2317,7 +2317,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17221520'
-        Value: Treatment Dose Modification Description
+        Value: Treatment Dose Modification Description Text
         Version: '1'
         Tags:
           Provenance: CIDC-CIMAC
@@ -2326,11 +2326,12 @@ PropDefinitions:
     Type: string
     Req: 'No'
   therapy_description:
-    Desc: Words which describe the change, alteration, or adjustment of a dose specified in a treatment plan that was administered to a patient.
+    Desc: A label that describes a distinct, specific intervention or treatment that a group or subgroup of participants receives in a trial
+    #Words which describe the change, alteration, or adjustment of a dose specified in a treatment plan that was administered to a patient.
     Term:
       - Origin: caDSR
-        Code: '17221520'
-        Value: Treatment Dose Modification Description
+        Code: '17229299' #'17221520'
+        Value: Treatment Group Description Text
         Version: '1'
         Tags:
           Provenance: CIDC-CIMAC
