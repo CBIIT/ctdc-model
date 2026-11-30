@@ -1030,7 +1030,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '2192199'
-        Value: Subject Race
+        Value: Race Category Text
         Version: '1'
         Tags: 
           Provenance: CMB
@@ -1169,7 +1169,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '2681552'
-        Value: Person Education Level
+        Value: Person Education Level Summary Type
         Version: '1'
         Tags:
           Provenance: CMB
@@ -1230,7 +1230,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '2006410'
-        Value: Person Body Mass Index
+        Value: Person Body Mass Index Value
         Version: '3'
         Tags:
           Provenance: CIMAC-CIDC
@@ -1247,7 +1247,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '88'
-        Value: Performance Status
+        Value: Performance Status ECOG Scale
         Version: '5.1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -1260,7 +1260,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '2003853'
-        Value: Performance Status
+        Value: Karnofsky Performance Status Score
         Version: '4.2'
         Tags:
           Provenance: CIMAC-CIDC
