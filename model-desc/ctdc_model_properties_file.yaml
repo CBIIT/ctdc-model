@@ -575,7 +575,7 @@ PropDefinitions:
     Term: 
       - Origin: caDSR
         Code: '15915370'
-        Value: Study Administration Publication Identification DOI Text
+        Value: Publication Digital Object Identifier Text
         Version: '1'
         Tags: 
           Provenance: DSS
@@ -588,7 +588,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '15915377'
-        Value: Study Administration Publication Identification PubMed ID Text
+        Value: Publication PubMed ID Text
         Version: '1'
     Src: Data Submitter
     Type: integer
@@ -598,7 +598,7 @@ PropDefinitions:
     Term: 
       - Origin: caDSR
         Code: '16078531'
-        Value: Study Administration Publication Identification Title Text
+        Value: Publication Title Text
         Version: '1'
     Src: Data Submitter
     Type: string
@@ -608,7 +608,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16081468'
-        Value: Study Administration Publication Identification Citation Author List Text
+        Value: Publication Citation Author List Text
         Version: '1'
     Src: Data Submitter
     Type: string
@@ -618,7 +618,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16081475'
-        Value: Study Administration Publication Identification Year Date
+        Value: Publication Year Date
         Version: '1'
     Src: Data Submitter
     Type: integer
@@ -628,7 +628,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16081476'
-        Value: Study Administration Publication Identification Journal Citation Text
+        Value: Publication Journal Citation Text
         Version: '1'
     Src: Data Submitter
     Type: string
