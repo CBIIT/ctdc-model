@@ -1390,7 +1390,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '13382770'
-        Value: Disease Staging System Name
+        Value: Disease Staging System Version Text
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -1520,7 +1520,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16464896' #'4723846'
-        Value: Diagnosis Disease
+        Value: Diagnosis Disease NCI CTEP Simplified Disease Classification Terminology Name
         Version: '1'
         Tags:
           Provenance: CMB
@@ -1550,7 +1550,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '4723846' #'2004425'
-        Value: MedDRA Code
+        Value: NCI CTEP Simplified Disease Classification Terminology MedDRA Version 10 Code
         Version: '1' #'4'
         Tags:
           Provenance: CMB
@@ -1578,7 +1578,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16459567'
-        Value: Diagnosis Disease SNOMED CT Term
+        Value: Diagnosis Disease SNOMED CT Name
         Version: '1'
         Tags:
           Provenance: CMB
@@ -1796,7 +1796,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '14842510'
-        Value: Disease or Disorder Histology Text
+        Value: Disease Histology Text
         Version: '1'
         Tags:
           Provenance: CMB
@@ -1841,7 +1841,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16794610'
-        Value: Tumor Clinical TNM Finding Stage #Neoplasm American Joint Committee on Cancer Clinical Group Stage
+        Value: Tumor AJCC Edition 8 Clinical Stage
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -1891,7 +1891,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11325685'
-        Value: Diagnosis Tumor Grade
+        Value: Subject Tumor Grade
         Version: '2'
         Tags:
           Provenance: DSS
@@ -1954,7 +1954,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16794608'
-        Value: Tumor Clinical TNM Finding M Category
+        Value: Tumor AJCC Edition 8 Clinical M Category
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -1967,7 +1967,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16794606'
-        Value: Tumor Clinical TNM Finding N Category
+        Value: Tumor AJCC Edition 8 Clinical N Category
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -1980,7 +1980,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16794590'
-        Value: Tumor Clinical TNM Finding T Category
+        Value: Tumor AJCC Edition 8 Clinical T Category
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
