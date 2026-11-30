@@ -646,7 +646,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16396671'
-        Value: Treatment Cohort Name
+        Value: Treatment Cohort Name Identifier
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -659,7 +659,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16922269'
-        Value: Therapeutic Procedure Cohort Description
+        Value: Treatment Cohort Description Text
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -672,7 +672,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16922275'
-        Value: Treatment Cohort Dose
+        Value: Treatment Cohort Dose Value
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -685,7 +685,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '2093'
-        Value: Agent Dose Units
+        Value: Agent Quantity UOM
         Version: '3'
         Tags:
           Provenance: CIDC
