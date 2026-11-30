@@ -149,7 +149,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11459810'
-        Value: Study Name Text
+        Value: Study Administration Study Name Text
         Version: '4'
         Tags: 
           Provenance: DSS
@@ -166,7 +166,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11459812' #(correct as of 05-28-24)
-        Value: Study Short Name Text
+        Value: Study Administration Study Short Name Text
         Version: '4'
         Tags:
           Provenance: DSS
@@ -234,7 +234,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16927189'
-        Value: Research Activity Study Version
+        Value: Research Activity Study Version Number
         Version: '1'
         Tags:
           Provenance: CCDI
@@ -248,7 +248,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '3444002'
-        Value: Study Research Identification Descriptive Text
+        Value: Study Research Identification Text
         Version: '2'
         Tags:
           Provenance: CCDI
@@ -313,7 +313,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16085973'
-        Value: Study Administration Study Objective Response Rate Text
+        Value: Research Activity RECIST Study Objective Response Rate Text
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -352,7 +352,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11524549'
-        Value: Subject Legal Adult Or Pediatric Study Participant Type
+        Value: Study Administration Legal Adult Or Pediatric Study Type
         Version: '3'
         Tags:
           Provenance: CIDC
@@ -439,7 +439,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16665662'
-        Value: Research Activity Study Lead Organization
+        Value: Research Activity Study Lead Organization Name
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
