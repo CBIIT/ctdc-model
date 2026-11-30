@@ -1319,7 +1319,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '5205578'
-        Value: Carcinogen Exposure Indicator
+        Value: Subject Carcinogen Exposure Indicator
         Version: '3'
         Tags:
           Provenance: CMB
