@@ -496,7 +496,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '14822135'
-        Value: Data Record Link Identifier
+        Value: Data Record Link Unique Identifier
         Version: '1'
         Tags:
           Provenance: CTDC
