@@ -95,7 +95,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17087559'
-        Value: Study Administration Program Short Description
+        Value: Study Administration Program Short Description Text
         Version: '1'
         Tags:
           Provenance: CTDC
@@ -108,7 +108,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17087562'
-        Value: Study Administration Program Full Description
+        Value: Study Administration Program Full Description Text
         Version: '1'
         Tags:
           Provenance: CTDC
@@ -121,7 +121,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17313767'
-        Value: TBD
+        Value: Study Administration Program Sort Order Integer
         Version: '1'
         Tags:
           Provenance: CTDC
@@ -134,7 +134,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17087631'
-        Value: Study Administration Program External URL
+        Value: Study Administration Program External URL Text
         Version: '1'
         Tags:
           Provenance: CTDC
