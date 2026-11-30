@@ -3762,7 +3762,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11284037'
-        Value: Electronic Data File Name
+        Value: Data File Name Text
         Version: '3'
         Tags:
           Provenance: DSS
@@ -3799,7 +3799,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11280338'
-        Value: Electronic Data File Description Text
+        Value: Data File Description Text
         Version: '2'
         Tags:
           Provenance: DSS
@@ -3813,7 +3813,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11416926'
-        Value: Electronic Data File Format Type
+        Value: Data File Format Type
         Version: '2'
         Tags:
           Provenance: DSS
@@ -3834,7 +3834,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11479876'
-        Value: Electronic Data File Size Integer
+        Value: Data File Size Integer
         Version: '2'
         Tags:
           Provenance: DSS
@@ -3849,7 +3849,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11480133'
-        Value: Electronic Data File Checksum Value
+        Value: Data File Checksum Value
         Version: '2'
         Tags:
           Provenance: DSS 
@@ -3862,7 +3862,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11475057'
-        Value: Electronic Data File Checksum Type
+        Value: Data File Checksum Type
         Version: '2'
         Tags:
           Provenance: DSS
@@ -3879,7 +3879,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11387114'
-        Value: Electronic Data File Compression Type
+        Value: Data File Compression Status
         Version: '2'
         Tags:
           Provenance: DSS
@@ -3896,7 +3896,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '14826100'
-        Value: Electronic Data File Content Unique Identifier
+        Value: Data File Content Unique Identifier
         Version: '1'
         Tags:
           Provenance: DSS
@@ -3913,7 +3913,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11556141'
-        Value: Electronic File Pathname Text
+        Value: Data File Pathname Text
         Version: '2'
         Tags:
           Provenance: DSS 
