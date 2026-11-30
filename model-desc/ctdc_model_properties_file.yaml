@@ -784,7 +784,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '12137353'
-        Value: DICOM Modality Type
+        Value: Imaging DICOM Modality Type
         Version: '2'
         Tags: 
           Provenance: ICDC
@@ -808,7 +808,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11556141'
-        Value: Electronic File Pathname Text
+        Value: Data File Pathname Text
         Version: '2'
         Tags: 
           Provenance: CDS
