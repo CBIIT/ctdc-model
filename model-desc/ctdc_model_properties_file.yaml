@@ -2944,7 +2944,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '12445832'
-        Value: Specimen Material Biospecimen Category
+        Value: Specimen Material Category
         Version: '1'
         Tags:
           Provenance: CMB
@@ -2976,7 +2976,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16323957'
-        Value: Specimen Preservation Procedure Medium
+        Value: Specimen Preservation Procedure Medium Type
         Version: '1'
         Tags:
           Provenance: CMB
@@ -3004,7 +3004,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '14688604'
-        Value: Specimen Neoplasm Category
+        Value: Specimen Source Location Category
         Version: '2'
         Tags:
           Provenance: CMB 
@@ -3036,7 +3036,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '5899851'
-        Value: Timepoint Event
+        Value: Timepoint Event Assessment Period Type
         Version: '1'
         Tags:
           Provenance: CMB
@@ -3058,7 +3058,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11248865'
-        Value: Data Element Name
+        Value: Specimen Diagnosis To Specimen Collection Count
         Version: '1'
         Tags:
           Provenance: CMB
@@ -3074,7 +3074,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11248874'
-        Value: Specimen First Subject Visit To Specimen Collection Day Count
+        Value: Specimen First Subject Visit To Specimen Collection Count
         Version: '2'
         Tags:
           Provenance: DSS
@@ -3090,7 +3090,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11250807'
-        Value: Specimen First Treatment To Specimen Collection Day Count
+        Value: Specimen First Treatment To Specimen Collection Count
         Version: '2'
         Tags:
           Provenance: DSS 
@@ -3106,7 +3106,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11251130'
-        Value: Specimen Initial Genomic Sequencing To Specimen Collection Day Count
+        Value: Specimen Initial Genomic Sequencing To Specimen Collection Count
         Version: '2'
         Tags:
           Provenance: DSS 
@@ -3122,7 +3122,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR-CRDC
         Code: '11251133'
-        Value: Specimen Recurrence To Specimen Collection Day Count
+        Value: Specimen Recurrence To Specimen Collection Count
         Version: '2'
         Tags:
           Provenance: DSS 
@@ -3138,7 +3138,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11253404'
-        Value: Specimen Collection To Initial Pathologic Diagnosis Day Count
+        Value: Specimen Collection To Initial Pathologic Diagnosis Count
         Version: '2'
         Tags:
           Provenance: DSS 
@@ -3225,7 +3225,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16445024'
-        Value: Specimen Fibrosis
+        Value: Specimen Fibrosis Percentage Value
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC 
@@ -3254,7 +3254,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16445062'
-        Value: Specimen A260 to A230 Ratio
+        Value: Specimen A260 to A230 Ratio Percentage Value
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC 
@@ -3267,7 +3267,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16443116'
-        Value: Specimen PBMC Viable Cell Count
+        Value: Specimen PBMC Viable Cell Count Percentage Value
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC 
@@ -3283,7 +3283,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16445061'
-        Value: Specimen Peripheral Blood Mononuclear Cell Recovery
+        Value: Specimen Peripheral Blood Mononuclear Cell Recovery Indicator
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC 
