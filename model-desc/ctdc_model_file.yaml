@@ -520,12 +520,12 @@ Relationships:
   of_assay:
     Mul: many_to_one
     Ends:
-      - Src: assay
-        Dst: next_generation_sequencing_assay
-      - Src: assay
-        Dst: immune_assay
-      - Src: assay
-        Dst: cell_based_assay
+      - Src: next_generation_sequencing_assay
+        Dst: assay
+      - Src: immune_assay
+        Dst: assay
+      - Src: cell_based_assay
+        Dst: assay
     Props: null
   of_participant:
     Mul: many_to_one
