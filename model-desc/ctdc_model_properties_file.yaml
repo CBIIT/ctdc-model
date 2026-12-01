@@ -1390,7 +1390,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '13382770'
-        Value: Disease Staging System Version Text
+        Value: Disease Staging System Name
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -2694,7 +2694,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '2847330'
-        Value: Participant Vital Status
+        Value: Participant Vital Status Type
         Version: '1'
         Tags:
           Provenance: DSS
@@ -2716,7 +2716,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '4783274'
-        Value: Person Primary Cause of Death Category
+        Value: Primary Cause of Death Reason
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -2729,7 +2729,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '14834973'
-        Value: Subject Protocol Therapy Status Indicator
+        Value: Subject Off Protocol Therapy Indicator
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -2746,7 +2746,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '13362265'
-        Value: Subject Protocol Therapy Status Indicator
+        Value: Subject Off Protocol Therapy Reason
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
