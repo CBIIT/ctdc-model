@@ -3317,7 +3317,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17137242'
-        Value: Assay Type
+        Value: Assay Type Category
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3334,7 +3334,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '7789196'
-        Value: Imaging Technique Assay Technology Type
+        Value: Assay Type
         Version: '2'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3396,7 +3396,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16964026'
-        Value:  Sequencing Library Construction Kit
+        Value: Sequencing Library Construction Kit Name
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3434,7 +3434,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '6380354'
-        Value: Nucleotide Sequence Read Length
+        Value: Nucleotide Sequence Read Length Number
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3448,7 +3448,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '11527735'
-        Value: Sequencing Library Read Layout
+        Value: Molecular Analysis Sequencing Library Read Layout Type
         Version: '2'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3465,7 +3465,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17388224'
-        Value: Molecular Analysis Sequencing Depth
+        Value: Molecular Analysis Sequencing Depth Count
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3479,7 +3479,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17388226'
-        Value: Molecular Analysis Total Reads
+        Value: Molecular Analysis Total Reads Count
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3492,7 +3492,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17388349'
-        Value: Molecular Analysis Target Capture Kit   
+        Value: Molecular Analysis Target Capture Kit Name
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3505,7 +3505,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17006478'
-        Value: Molecular Analysis Enrichment Kit
+        Value: Molecular Analysis Enrichment Kit Name
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3518,7 +3518,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16967933'
-        Value: Molecular Analysis Cell Annotation
+        Value: Molecular Analysis Cell Annotation Azimuth Reference Type
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC 
@@ -3546,7 +3546,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16967934'
-        Value: Molecular Analysis Cell Annotation
+        Value: Molecular Analysis Cell Annotation Tabula Sapiens Reference Type
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC 
@@ -3627,7 +3627,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16964035'
-        Value:  Assay Antibody
+        Value: Assay Antibody Name
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3640,7 +3640,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16964045'
-        Value:  Assay Antibody Clone
+        Value: Assay Antibody Clone Name
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3653,7 +3653,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17003285'
-        Value:  Assay Antigen
+        Value: Assay Antigen Name
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3669,7 +3669,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17003293'
-        Value:  Assay Antigen
+        Value: Assay Antigen Type
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3704,7 +3704,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '17033749'
-        Value: Assay Emission Wavelength
+        Value: Assay Emission Wavelength Integer
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3717,7 +3717,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16964035'
-        Value:  Assay Antibody
+        Value: Assay Antibody Name
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3730,7 +3730,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16965682'
-        Value:  Imaging Region of Interest
+        Value: Imaging Region of Interest Identifier
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
@@ -3743,7 +3743,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16965685'
-        Value: Imaging Positive Detection Model
+        Value: Imaging Positive Detection Model Type
         Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
