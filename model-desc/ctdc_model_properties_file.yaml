@@ -2470,7 +2470,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '16457118'
-        Value: Procedure Radiological Procedure Text
+        Value: Treatment Radiological Procedure Text
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -2497,7 +2497,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '14986422'
-        Value: Procedure Radiation Therapy Administered Dose
+        Value: Treatment Radiation Dose
         Version: '1'
         Tags:
           Provenance: CMB 
@@ -2523,7 +2523,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '13433490'
-        Value: Procedure Radiation Therapy Total Administered Dose
+        Value: Treatment Total Radiation Dose
         Version: '1'
         Tags:
           Provenance: CIDC
@@ -2537,7 +2537,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '13383458'
-        Value: Radiation Therapy Dose Unit of Measure
+        Value: Treatment Total Radiation Dose Unit of Measure
         Version: '1'
         Tags:
           Provenance: CMB
@@ -2578,7 +2578,7 @@ PropDefinitions:
     Term:
       - Origin: caDSR
         Code: '7063755'
-        Value: Procedure Domain Radiation Therapy Administration Extent
+        Value: Radiation Therapy Administration Extent Type
         Version: '1'
         Tags:
           Provenance: CMB
