@@ -1,5 +1,8 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
+# Data Model version 4.5.0
+* Reverses the direction of the `of_assay` relationship so that `next_generation_sequencing_assay`, `immune_assay`, and `cell_based_assay` each point to their parent `assay` node, matching the child-to-parent direction used throughout the model.
+
 # Data Model version 4.4.0
 * Adds 'Alternative Treatment Decision' as a new permissible value for `off_treatment_reason`.
 * Adds 'Alternative Treatment Decision' as a new permissible value for `off_study_reason`.
