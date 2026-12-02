@@ -1,5 +1,9 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
+# Data Model version 4.6.0
+* Updates the caDSR CDE names recorded on 19 properties of the `assay`, `next_generation_sequencing_assay`, `immune_assay`, and `cell_based_assay` nodes to match their current caDSR long names. CDE codes and versions are unchanged, so the values these properties accept are unchanged.
+* Removes the placeholder CDE bindings (`Code: 'TBD'`) from `immune_assay_record_id` and `cell_based_assay_record_id`.
+
 # Data Model version 4.5.0
 * Reverses the direction of the `of_assay` relationship so that `next_generation_sequencing_assay`, `immune_assay`, and `cell_based_assay` each point to their parent `assay` node, matching the child-to-parent direction used throughout the model.
 
