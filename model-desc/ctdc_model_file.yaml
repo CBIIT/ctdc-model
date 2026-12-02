@@ -3,7 +3,7 @@
 # Lower case names are labels for the entities
 Handle: CTDC
 
-Version: v4.7.0
+Version: v4.8.0
 
 Nodes:
   # node:
@@ -399,18 +399,24 @@ Nodes:
       Template: 'Yes'
     Props:
       - sequencing_assay_record_id
+      - library_strategy
+      - library_selection
+      - library_source_material
+      - library_source_molecule
       - library_preparation_kit
-      - sequencing_platform
-      - sequencing_read_length  
-      - paired_end_sequencing
+      - library_layout
+      - platform
+      - instrument_model
+      - read_length
       - target_capture_kit
       - enrichment_kit
       #- azimuth_reference_genome_version
       #- tabula_sapiens_reference_genome_version
       - azimuth_reference
       - tabula_sapiens_reference
-      - sequencing_depth
-      - total_reads
+      - coverage
+      - number_of_reads
+      - reference_genome_assembly
       - crdc_id
   immune_assay:   
     Desc: The Immune Assay node contains numerous properties which provide an in-depth characterization of the types of immune assays which were conducted from any given biospecimen and subsequently analyzed.
