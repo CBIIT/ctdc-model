@@ -1,5 +1,15 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
+# Data Model version 4.7.0
+* Validates six assay properties against the permissible values of their caDSR CDEs. Each property previously accepted free text (`Type: string`) and now declares its caDSR CDE as its value source with an `Enum` reference:
+  * `qc_status` (`assay`): CDE 16967966 v1
+  * `library_preparation_kit` (`next_generation_sequencing_assay`): CDE 16964026 v1
+  * `enrichment_kit` (`next_generation_sequencing_assay`): CDE 17006478 v1
+  * `azimuth_reference` (`next_generation_sequencing_assay`): CDE 16967933 v1
+  * `antigen_type` (`immune_assay`): CDE 17003293 v1
+  * `positive_cell_detection` (`cell_based_assay`): CDE 16965685 v1
+* Adds the standard caDSR null values (`useNullCDE`) to the same six properties.
+
 # Data Model version 4.6.0
 * Updates the caDSR CDE names recorded on 19 properties of the `assay`, `next_generation_sequencing_assay`, `immune_assay`, and `cell_based_assay` nodes to match their current caDSR long names. CDE codes and versions are unchanged, so the values these properties accept are unchanged.
 * Removes the placeholder CDE bindings (`Code: 'TBD'`) from `immune_assay_record_id` and `cell_based_assay_record_id`.

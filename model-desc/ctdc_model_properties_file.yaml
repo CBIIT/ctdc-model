@@ -3367,11 +3367,12 @@ PropDefinitions:
         Tags:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
+        useNullCDE: Yes
     Src: Data Submitter
-    Type: string
-    #Enum: 
-    #  - pass
-    #  - fail
+    Enum:
+      - Origin: caDSR
+        Code: '16967966'
+        Version: '1'
     Req: 'No'
   
 # Next Generation Sequencing Assay Node
@@ -3400,8 +3401,12 @@ PropDefinitions:
         Tags:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
+        useNullCDE: Yes
     Src: Data Submitter
-    Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16964026'
+        Version: '1'
     Req: 'No'
   sequencing_platform:
     Desc: The sequencing technology platform used to generate the sequencing data.  
@@ -3509,8 +3514,12 @@ PropDefinitions:
         Tags:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
+        useNullCDE: Yes
     Src: Data Submitter
-    Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '17006478'
+        Version: '1'
     Req: 'No'
   azimuth_reference:
     Desc: Molecular Analysis Cell Annotation Azimuth Reference Type
@@ -3522,23 +3531,12 @@ PropDefinitions:
         Tags:
           Provenance: CIMAC-CIDC 
           Added: 04-28-26
+        useNullCDE: Yes
     Src: Data Submitter
-    Type: string
-    #Enum:
-    #  - Human PBMC
-    #  - Human Motor Cortex
-    #  - Mouse Motor Cortex
-    #  - Human Pancreas
-    #  - Human Fetal Development
-    #  - Human Kidney
-    #  - Human Bone Marrow
-    #  - Human Lung v2 (HLCA)
-    #  - Human Adipose
-    #  - Human Heart
-    #  - Human Liver
-    #  - Human Tonsil v2
-    #  - Mouse Pansci
-    #  - None
+    Enum:
+      - Origin: caDSR
+        Code: '16967933'
+        Version: '1'
     Req: 'No'
   tabula_sapiens_reference:
     Desc: Molecular Analysis Cell Annotation Tabula Sapiens Reference Type
@@ -3665,13 +3663,12 @@ PropDefinitions:
         Tags:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
+        useNullCDE: Yes
     Src: Data Submitter
-    Type: string
-    #Enum: 
-    #  - Protein
-    #  - Peptide
-    #  - RNA
-    #  - Other 
+    Enum:
+      - Origin: caDSR
+        Code: '17003293'
+        Version: '1'
     Req: 'No'
  
 # Cell Based Assay Node
@@ -3731,12 +3728,12 @@ PropDefinitions:
         Tags:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
+        useNullCDE: Yes
     Src: Data Submitter
-    Type: string
-    #Enum: 
-    #  - Proprietary 
-    #  - Random Forest Classifier
-    #  - Other
+    Enum:
+      - Origin: caDSR
+        Code: '16965685'
+        Version: '1'
     Req: 'No'
 
 # File Node
