@@ -1,5 +1,22 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
+# Data Model version 4.8.0
+* Aligns the sequencing properties on the `next_generation_sequencing_assay` node with the property names and caDSR CDEs used for sequencing data in the General Commons model.
+* Renames five properties (no assay data has been submitted to CTDC):
+  * `sequencing_platform` to `platform`, which now validates against CDE 6347771 v1
+  * `paired_end_sequencing` to `library_layout`, which now validates against CDE 11527735 v2 (read layout values, replacing Yes/No)
+  * `sequencing_read_length` to `read_length` (CDE 6380354 v1, integer)
+  * `sequencing_depth` to `coverage`, now annotated with CDE 11556322 v2 (integer)
+  * `total_reads` to `number_of_reads`, now annotated with CDE 11529035 v1 (integer)
+* Adds six optional properties:
+  * `instrument_model`: validates against CDE 6352164 v2
+  * `library_strategy`: validates against CDE 6273393 v2
+  * `library_selection`: validates against CDE 6347743 v2
+  * `library_source_material`: validates against CDE 15235975 v1
+  * `library_source_molecule`: validates against CDE 15235981 v1
+  * `reference_genome_assembly`: annotated with CDE 11529031 v2; accepts GRCh37, GRCh37-lite, GRCh38, or Not specified in data
+* Adds the standard caDSR null values (`useNullCDE`) to the eight properties above that have a value list.
+
 # Data Model version 4.7.0
 * Validates six assay properties against the permissible values of their caDSR CDEs. Each property previously accepted free text (`Type: string`) and now declares its caDSR CDE as its value source with an `Enum` reference:
   * `qc_status` (`assay`): CDE 16967966 v1
