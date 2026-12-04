@@ -3767,16 +3767,15 @@ PropDefinitions:
         Version: '1'
     Req: 'No'
  
-# Cell Based Assay Node
-  cell_based_assay_record_id:
-    Desc: A sequence of characters used to identify the cell based assay conducted
-      on the biospecimen.                                                                               
+# Tissue Imaging Assay Node
+  tissue_imaging_assay_record_id:
+    Desc: A sequence of characters used to identify the tissue imaging assay conducted on the biospecimen.
     Src: Data Submitter
     Type: string
     Req: 'Yes'
-    Key: true 
+    Key: true
   fluor_wavelength:
-    Desc: The specific fluor wavelength used in the cell based assay. 
+    Desc: The specific fluor wavelength used in the tissue imaging assay.
     Term:
       - Origin: caDSR
         Code: '17033749'
@@ -3788,8 +3787,8 @@ PropDefinitions:
     Src: Data Submitter
     Type: integer
     Req: 'No'
-  antibody_used_for_cell_based_assay:
-    Desc: The specific antibody used in the cell based assay. 
+  antibodies_used_for_tissue_imaging_assay:
+    Desc: The antibodies used to stain the tissue section in the tissue imaging assay.
     Term:
       - Origin: caDSR
         Code: '16964035'
@@ -3799,10 +3798,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
     Src: Data Submitter
-    Type: string
+    Type:
+      value_type: list
+      item_type: string
     Req: 'No'
   roi_id: 
-    Desc: The region of interest identifier used in the cell based assay. 
+    Desc: The region of interest identifier used in the tissue imaging assay.
     Term:
       - Origin: caDSR
         Code: '16965682'
@@ -3815,7 +3816,7 @@ PropDefinitions:
     Type: string
     Req: 'No'
   positive_cell_detection:
-    Desc: The model used for positive cell detection used in the cell based assay. 
+    Desc: The model used for positive cell detection in the tissue imaging assay.
     Term:
       - Origin: caDSR
         Code: '16965685'
