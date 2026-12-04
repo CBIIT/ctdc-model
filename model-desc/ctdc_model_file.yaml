@@ -3,7 +3,7 @@
 # Lower case names are labels for the entities
 Handle: CTDC
 
-Version: v4.8.0
+Version: v4.9.0
 
 Nodes:
   # node:
@@ -432,17 +432,17 @@ Nodes:
       - antigen
       - antigen_type 
       - crdc_id
-  cell_based_assay:
-    Desc: The Cell Based Assay node contains numerous properties which provide an in-depth characterization of the types of cell based assays which were conducted from any given biospecimen and subsequently analyzed.
+  tissue_imaging_assay:
+    Desc: The Tissue Imaging Assay node contains properties which provide an in-depth characterization of the tissue imaging assays, such as histology, immunohistochemistry, and multiplexed protein imaging, which were conducted on any given biospecimen and subsequently analyzed.
     Tags:
       Category: biospecimen # in lieu of "specimen" being a category recognized by the DMN
       Assignment: core
       Class: secondary
-      Template: 'Yes'   
+      Template: 'Yes'
     Props:
-      - cell_based_assay_record_id
+      - tissue_imaging_assay_record_id
       - fluor_wavelength
-      - antibody_used_for_cell_based_assay
+      - antibodies_used_for_tissue_imaging_assay
       - roi_id
       - positive_cell_detection
       - crdc_id
@@ -530,7 +530,7 @@ Relationships:
         Dst: assay
       - Src: immune_assay
         Dst: assay
-      - Src: cell_based_assay
+      - Src: tissue_imaging_assay
         Dst: assay
     Props: null
   of_participant:
