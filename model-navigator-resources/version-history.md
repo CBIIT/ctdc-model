@@ -1,5 +1,11 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
+# Data Model version 4.9.0
+* Renames the `cell_based_assay` node to `tissue_imaging_assay`, so that it records assays in the Tissue Imaging assay category (no assay data has been submitted to CTDC):
+  * `cell_based_assay_record_id` to `tissue_imaging_assay_record_id`
+  * `antibody_used_for_cell_based_assay` to `antibodies_used_for_tissue_imaging_assay`, which now accepts a list of antibody names (CDE 16964035 v1), since one stained tissue section uses several antibodies
+* Updates the descriptions of `fluor_wavelength`, `roi_id`, and `positive_cell_detection` to refer to the tissue imaging assay. Their CDEs and accepted values are unchanged.
+
 # Data Model version 4.8.0
 * Aligns the sequencing properties on the `next_generation_sequencing_assay` node with the property names and caDSR CDEs used for sequencing data in the General Commons model.
 * Renames five properties (no assay data has been submitted to CTDC):
