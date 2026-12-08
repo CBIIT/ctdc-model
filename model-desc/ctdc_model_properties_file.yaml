@@ -960,7 +960,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 07-16-24
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14735824'
+        Value: Person Biomarker Result Available Indicator
+        Version: '1'
     #Enum:
     #  - 'Yes'
     #  - 'No'
@@ -978,7 +983,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 07-16-24
     Src: CMB
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14735825'
+        Value: Person Radiology Report Available Indicator
+        Version: '1'
     #Enum:
     #  - 'Yes'
     #  - 'No'
@@ -995,7 +1005,12 @@ PropDefinitions:
         Tags:
           Provenance: CMB
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14735826'
+        Value: Person Radiology Image Available Indicator
+        Version: '1'
     #Enum:
     #  - 'Yes'
     #  - 'No'
@@ -1013,7 +1028,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 07-16-24
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14735827'
+        Value: Person Histology Slide Image Available Indicator
+        Version: '1'
     #Enum:
     #  - 'Yes'
     #  - 'No'
