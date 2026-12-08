@@ -1526,7 +1526,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 05-28-24
     Src: Data Submitter
-    Type: string
+    Enum:
+      - Origin: CRDC
+        Code: 'CRDC0010'
+        Value: ctep_disease_terms
+        Version: '1'
+    #Type: string
     #Enum: # Currently reflective only of values used in the v5 CMB data submission
     #  - Acute Myeloid Leukemia Not Otherwise Specified  # meddra code 10000884
     #  - Adenocarcinoma of the Gastroesophageal Junction # meddra code 10066354
