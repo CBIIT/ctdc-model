@@ -1,7 +1,7 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
 # Data Model version 4.10.0
-* Changes the permissible values for `ctep_disease_term` by disabling the CDE terms and introducing a custom EDP.  These values are now in line with CTEP-SDC v10
+* Changes the permissible values for `ctep_disease_term` by disabling the CDE term and introducing a custom EDP.  The permissible values for this property are now in line with CTEP-SDC v10
 
 # Data Model version 4.9.0
 * Renames the `cell_based_assay` node to `tissue_imaging_assay`, so that it records assays in the Tissue Imaging assay category (no assay data has been submitted to CTDC):
