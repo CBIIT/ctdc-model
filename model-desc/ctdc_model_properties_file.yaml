@@ -268,6 +268,11 @@ PropDefinitions:
           Provenance: DSS
           Added: 5-28-24
     Src: Data Submitter
+    Enum:
+      - Origin: caDSR
+        Code: '11160683'
+        Value: Study Primary Purpose Type
+        Version: '1'
     #Enum:
     #  - Adverse Effect Mitigation Study
     #  - Ancillary Study
@@ -293,7 +298,7 @@ PropDefinitions:
     #  - Supportive Care Study
     #  - Transcriptomics Research
     #  - Treatment Study
-    Type: string
+    #Type: string
     Req: 'Yes'
   dates_of_conduct:
     Desc: The time span over which the study/trial was/is being conducted.
@@ -361,6 +366,11 @@ PropDefinitions:
     Type:
       value_type: list
       item_type: string
+    Enum:
+      - Origin: caDSR
+        Code: '11524549'
+        Value: Subject Legal Adult Or Pediatric Study Participant Type
+        Version: '2'
     #Enum:
     #  - Adult
     #  - Pediatric
@@ -391,7 +401,12 @@ PropDefinitions:
           Provenance: CIDC
           Added: 12-9-25
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16490863'
+        Value: Study Administration CIDC Biobank Organization Name
+        Version: '1'
     Req: 'No'
   study_justification:
     Desc: A description of how a clinical trial is scientifically sound, ethically designed, and has potential benefits that outweigh the risks.
@@ -433,6 +448,11 @@ PropDefinitions:
     Type:
       value_type: list
       item_type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16002760'
+        Value: Study Administration Funding Agency Organization Name
+        Version: '1'
     Req: 'No'
   study_organization:
     Desc: The name of the organization which is responsible for the overall scientific and administrative coordination, study monitoring, and data management activities of a particular clinical trial.
