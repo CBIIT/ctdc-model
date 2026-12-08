@@ -711,7 +711,12 @@ PropDefinitions:
           Provenance: CIDC
           Added: 12-11-25
     Src: Data Submitter
-    Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '2093'
+        Value: Agent Quantity UOM
+        Version: '3'
+    #Type: string
     Req: 'No'
 
 # Associated Link Node
@@ -813,6 +818,11 @@ PropDefinitions:
     Type:
       value_type: list
       item_type: string
+    Enum:
+      - Origin: caDSR
+        Code: '12137353'
+        Value: Imaging DICOM Modality Type
+        Version: '1'
       #Enum: # Reflective of the image types available for CMB participants, all acceptable terms are exactly as used by both IDC and TCIA
       #  - CT
       #  - DX
@@ -867,6 +877,11 @@ PropDefinitions:
     Type: 
       value_type: list
       item_type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14825946'
+        Value: Image Collection Access Type
+        Version: '1'
       #: # Currently reflective only of the values used by the CMB
       #  - Cloud
       #  - Download
