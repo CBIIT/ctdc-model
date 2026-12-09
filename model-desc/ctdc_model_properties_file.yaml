@@ -3209,7 +3209,12 @@ PropDefinitions:
           Provenance: CMB
         useNullCDE: Yes
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '12445832'
+        Value: Specimen Material Biospecimen Category
+        Version: '1'
     #Enum:
     #  - BLOOD
     #  - Blood
@@ -3241,7 +3246,12 @@ PropDefinitions:
           Provenance: CMB
         useNullCDE: Yes
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16323957'
+        Value: Specimen Preservation Procedure Medium
+        Version: '1'
   anatomical_collection_site:
     Desc: The location within the body from which a specimen was originally obtained
       as captured in the Uberon identifier.
@@ -3270,7 +3280,12 @@ PropDefinitions:
           Added: 06-03-24
         useNullCDE: Yes
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14688604'
+        Value: Specimen Neoplasm Category
+        Version: '2'
     #Enum: #Acceptable values taken straight from the CMB Catalog Site.
     #  - Metastatic
     #  - Normal
@@ -3300,7 +3315,12 @@ PropDefinitions:
         Tags:
           Provenance: CMB
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '5899851'
+        Value: Timepoint Event
+        Version: '1'
     #Enum:
     #  - ARCHIVAL
     #  - BASELINE
@@ -3436,7 +3456,12 @@ PropDefinitions:
           Provenance: CIDC 
           Added: 12-11-25
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16445059'
+        Value: Specimen Quality Assurance Status
+        Version: '1'
     #Enum:
     #  - QC Pass
     #  - Pass at Risk
@@ -3548,7 +3573,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC 
           Added: 04-28-26
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16445061'
+        Value: Specimen Peripheral Blood Mononuclear Cell Recovery
+        Version: '1'
     #Enum:
     #  - 'Yes'
     #  - 'No'
