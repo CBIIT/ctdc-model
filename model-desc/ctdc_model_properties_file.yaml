@@ -2214,7 +2214,12 @@ PropDefinitions:
           Provenance: CTDC
           Added: 06-23-26
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '2321160'
+        Value: Agent Administration Dose Unit of Measure Name
+        Version: '4'
     Req: 'No'
   therapy_frequency:
     Desc: The frequency of how often a medication is being administered.
@@ -2227,7 +2232,12 @@ PropDefinitions:
           Provenance: CTDC
           Added: 06-23-26
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '2003878'
+        Value: Frequency
+        Version: '4'
     Req: 'No'
   therapy_start_date:
     Desc: The number of days from the date of enrollment to the date of treatment
@@ -2276,7 +2286,13 @@ PropDefinitions:
           Provenance: CMB
           Added: 07-23-26
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+    Term:
+      - Origin: caDSR
+        Code: '13383448'
+        Value: Disease Response Assessment
+        Version: '1'
     #Enum:
     #  - Complete Response
     #  - Partial Response
@@ -2299,7 +2315,12 @@ PropDefinitions:
           Provenance: CTDC
           Added: 06-23-26
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '15179918'
+        Value: Disease Best Overall Response Assessment Outcome
+        Version: '1'
     #Enum:
     #  - Complete Response
     #  - Partial Response
@@ -2348,7 +2369,12 @@ PropDefinitions:
           Provenance: CTDC
           Added: 06-23-2026
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14737565'
+        Value: Therapeutic Procedure Performed
+        Version: '1'
     #Enum:
     #  - Surgery
     #  - Radiation
@@ -2370,7 +2396,12 @@ PropDefinitions:
           Provenance: CTDC
           Added: 06-23-2026
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '17384454'
+        Value: Treatment Targeting Therapy
+        Version: '1'
     #Enum:
     #  - Targeted
     #  - Non-Targeted
@@ -2387,7 +2418,12 @@ PropDefinitions:
           Provenance: CIDC-CIMAC
           Added: 07-15-2026
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16391087'
+        Value: Subject Off Treatment
+        Version: '1'
     #Enum:
     #   - Yes
     #   - No
@@ -2404,7 +2440,12 @@ PropDefinitions:
           Provenance: CIDC-CIMAC
           Added: 07-15-2026
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '13362265'
+        Value: Subject Off Protocol Therapy
+        Version: '1'
     Req: 'No'
   course_number:
     Desc: A numeric identifier used to indicate a specific course or cycle of treatment.
@@ -2456,7 +2497,12 @@ PropDefinitions:
           Provenance: CIDC-CIMAC
           Added: 07-15-2026
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Term:
+      - Origin: caDSR
+        Code: '2321160'
+        Value: Agent Dose Unit of Measure Name
+        Version: '4'
     Req: 'No'
   dose_changes_delays:
     Desc: A indication as to whether or not a change, alteration, or adjustment of a dose specified in a treatment plan was administered to a patient.
@@ -2469,7 +2515,12 @@ PropDefinitions:
           Provenance: CIDC-CIMAC
           Added: 07-15-2026
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '17221516'
+        Value: Treatment Dose Modification
+        Version: '1'
     Req: 'No'
   dose_changes_delays_description:
     Desc: Words which describe the change, alteration, or adjustment of a dose specified in a treatment plan that was administered to a patient.
