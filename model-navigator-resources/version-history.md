@@ -1,7 +1,10 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
+# Data Model version 4.10.1
+* Changes the model syntax for properties with permissible values, such that the new endpoint for permissible values is `https://sts.cancer.gov/v2/edp`.  This update does not change any existing permissible values.
+
 # Data Model version 4.10.0
-* Changes the permissible values for `ctep_disease_term` by disabling the CDE term and introducing a custom EDP.  The permissible values for this property are now in line with CTEP-SDC v10
+* Changes the permissible values for `ctep_disease_term` by disabling the CDE term and introducing a custom EDP.  The permissible values for this property are now in line with CTEP-SDC v10.
 
 # Data Model version 4.9.0
 * Renames the `cell_based_assay` node to `tissue_imaging_assay`, so that it records assays in the Tissue Imaging assay category (no assay data has been submitted to CTDC):
