@@ -1382,7 +1382,12 @@ PropDefinitions:
           Provenance: DSS
           Added: 5-31-24  
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '11256813'
+        Value: Environmental Exposure Type
+        Version: '1'
     #Enum:
     #  - Asbestos Exposure
     #  - Chemical Exposure
@@ -1409,7 +1414,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 5-31-24  
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '5205578'
+        Value: Carcinogen Exposure Indicator
+        Version: '3'
     #Enum:
     #  - 'Yes'
     #  - 'No'
