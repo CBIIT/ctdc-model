@@ -1471,7 +1471,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 10-06-25 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14714144'
+        Value: Diagnosis Term Source Name
+        Version: '1'
     #Enum: # Currently reflective only of the values used by the CMB
     #  - NCI Thesaurus
     #  - MedDRA
@@ -1490,7 +1495,12 @@ PropDefinitions:
           Provenance: CIDC
           Added: 12-11-25
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum: # Currently reflective only of the values used by the CMB
+      - Origin: caDSR
+        Code: '13382770'
+        Value: Disease Staging System Name
+        Version: '1'
     Req: 'No'
   disease_staging_system_version:
     Desc: The version of the staging system.
@@ -1655,7 +1665,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 05-28-24
     Src: Data Submitter
-    Type: integer
+    #Type: integer
+    Enum:
+      - Origin: caDSR
+        Code: '4723846' #'2004425'
+        Value: MedDRA Code
+        Version: '1' #'4'
     #Enum: # Currently reflective only of the values used in the v3 CMB data submission
     #  - "10000884" # Acute Myeloid Leukemia Not Otherwise Specified
     #  - "10066354" # Adenocarcinoma of the Gastroesophageal Junction
@@ -1683,7 +1698,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 05-28-24
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16459567'
+        Value: Diagnosis Disease SNOMED CT Term
+        Version: '1'
     #Enum: 
     #  - Acute Myeloid Leukemia #17788007
     #  - Acute Myeloid Leukemia with Myelodysplasia-Related Changes #445448008
@@ -1860,7 +1880,7 @@ PropDefinitions:
     #      Provenance: CMB
     #      Added: 05-28-24
     Src: Data Submitter
-    Type: string  #value should be an ICD-O-3 topography code
+    Type: string  #value should be an ICD-O-3 topography code (ie (C00.0–C80.9))
     Req: 'No'
   primary_disease_site:
     Desc: The location within the body from where the disease of interest originated
@@ -1887,7 +1907,12 @@ PropDefinitions:
     #      Provenance: CMB
     #      Added: 05-28-24
     Src: Data Submitter
-    Type: string # Should be an Uberon Code
+    Enum:
+      - Origin: CRDC
+        Code: 'CRDC0001'
+        Value: uberon value set reference
+        Version: '1'
+    #Type: string # Should be an Uberon Code
     Req: 'No'
   histology:
     Desc: Words that describe the normal and abnormal morphologic characteristics
@@ -1946,7 +1971,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 05-28-24 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16794610'
+        Value: Tumor Clinical TNM Finding Stage #Neoplasm American Joint Committee on Cancer Clinical Group Stage
+        Version: '1'
     #Enum: # Currently reflective only of the values used by the CMB
     #  - Stage III
     #  - Stage IIIA
@@ -1969,7 +1999,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 09-15-26 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '17115045'
+        Value: Tumor FIGO Stage
+        Version: '1'
     Req: 'No'
   tumor_r_iss_stage:
     Desc:  The extent of plasma cell myeloma in the body according to the Revised International Staging System (R-ISS) criteria. Partially adapted from AJCC 8th edition.
@@ -1982,7 +2017,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 09-15-26 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '17229534'
+        Value: Tumor R-ISS Stage
+        Version: '1'
     Req: 'No'
   tumor_grade:
     Desc: A text term to express the degree of abnormality of cancer cells as a measure
@@ -1996,7 +2036,12 @@ PropDefinitions:
           Provenance: DSS
           Added: 05-28-24 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '11325685'
+        Value: Diagnosis Tumor Grade
+        Version: '2'
     #Enum:
     #  - GB
     #  - GX
@@ -2059,7 +2104,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 04-17-26 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16794608'
+        Value: Tumor Clinical TNM Finding M Category
+        Version: '1'
     Req: 'No'
   n_category:
     Desc: The extent of lymph node involvement, N, from TNM staging criteria, performed with access to clinical information only.
@@ -2072,7 +2122,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 04-17-26 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16794606'
+        Value: Tumor Clinical TNM Finding N Category
+        Version: '1'
     Req: 'No'
   t_category:
     Desc: The extent of tumor involvement at the primary site, T, from TNM staging criteria, performed with access to clinical information only.
@@ -2085,7 +2140,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 04-17-26 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16794590'
+        Value: Tumor Clinical TNM Finding T Category
+        Version: '1'
     Req: 'No'
 
 # Therapy Node
