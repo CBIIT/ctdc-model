@@ -3612,7 +3612,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '17137242'
+        Value: Assay Type Category
+        Version: '1'
     #Enum: 
     #  - Next Generation Sequencing
     #  - Immune
@@ -3629,7 +3634,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '7789196'
+        Value: Assay Type
+        Version: '2'
     #Enum: 
     #  - atacseq
     #  - rnaseq
@@ -3935,7 +3945,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC 
           Added: 04-28-26
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16967934'
+        Value: Molecular Analysis Cell Annotation Tabula Sapiens Reference Type
+        Version: '1'
     #Enum: 
     #  - Tabula Sapiens v1.0
     #  - Tabula Sapiens v2.0 
