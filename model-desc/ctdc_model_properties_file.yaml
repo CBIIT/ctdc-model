@@ -2497,7 +2497,7 @@ PropDefinitions:
           Added: 07-15-2026
     Src: Data Submitter
     #Type: string
-    Term:
+    Enum:
       - Origin: caDSR
         Code: '2321160'
         Value: Agent Dose Unit of Measure Name
@@ -2943,7 +2943,12 @@ PropDefinitions:
           Provenance: DSS
           Added: 05-31-24 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '2847330'
+        Value: Participant Vital Status
+        Version: '1'
     #Enum:
     #  - ALIVE # Value exactly as used by the CMB
     #  - DEAD # Value exactly as used by the CMB
@@ -2965,7 +2970,12 @@ PropDefinitions:
           Provenance: CIDC
           Added: 05-31-24
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '4783274'
+        Value: Person Primary Cause of Death Category
+        Version: '1'
     Req: 'No'
   off_study:
     Desc: A response that indicates whether or not an individual is receiving protocol therapy.
@@ -2978,11 +2988,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 05-31-24
     Src: Data Submitter
-    Type: string
-    #Enum:
-    #  - 'Yes'
-    #  - 'No'
-    #  - Unknown
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '14834973'
+        Value: Subject Protocol Therapy Status Indicator
+        Version: '1'
     Req: 'Yes'
   off_study_reason:
     Desc: An explanation describing why an individual is no longer receiving protocol therapy.
@@ -2995,7 +3006,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 05-31-24
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum: 
+      - Origin: caDSR
+        Code: '13362265'
+        Value: Subject Protocol Therapy Status Indicator
+        Version: '1'
     #Enum:
     #  - ADVERSE EVENT
     #  - APPROVED DRUG AVAILABLE FOR INDICATION
