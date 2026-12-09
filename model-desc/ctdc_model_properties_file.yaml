@@ -2729,7 +2729,12 @@ PropDefinitions:
           Provenance: CIDC
           Added: 12-11-25
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16609777'
+        Value: Treatment Radiation Dose Unit of Measure
+        Version: '1'
     Req: 'No'
   total_radiation_dose:
     Desc: The total quantity or strength of therapeutic radiation received or absorbed.
@@ -2756,7 +2761,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 05-29-24
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '13383458'
+        Value: Radiation Therapy Dose Unit of Measure
+        Version: '1'
     Req: 'No'
   total_radiation_administered_units:
     Desc: A standard unit of measurement associated with the total quantity or strength of therapeutic radiation received or absorbed.
@@ -2769,7 +2779,12 @@ PropDefinitions:
           Provenance: CIDC
           Added: 12-11-25
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '13383458'
+        Value: Treatment Total Radiation Dose Unit of Measure
+        Version: '1'
     Req: 'No'
   radiation_frequency:
     Desc: Words which describe the number of occurrences of radiation therapy within
@@ -2798,7 +2813,12 @@ PropDefinitions:
           Added: 05-29-24
         useNullCDE: Yes
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '7063755'
+        Value: Procedure Domain Radiation Therapy Administration Extent
+        Version: '1'
     Req: 'Yes'
   radiotherapy_start_date:
     Desc: The number of days from the date of enrollment to the date of treatment
@@ -2847,7 +2867,12 @@ PropDefinitions:
           Provenance: CIDC
           Added: 10-16-25 
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '15179918'
+        Value: Disease Best Overall Response Assessment Outcome
+        Version: '1'
     #Enum:
     #  - Complete Response
     #  - Partial Response
@@ -2870,7 +2895,12 @@ PropDefinitions:
           Provenance: CIDC
           Added: 10-14-25
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '13381490'
+        Value: Disease Response System Criteria Type
+        Version: '1'
     Req: 'No'
   response_system_version:
     Desc: The version of the standard from which a judgment concerning disease response to therapy can be established.
