@@ -370,7 +370,7 @@ PropDefinitions:
       - Origin: caDSR
         Code: '11524549'
         Value: Subject Legal Adult Or Pediatric Study Participant Type
-        Version: '2'
+        Version: '3.00'
     #Enum:
     #  - Adult
     #  - Pediatric
@@ -2288,7 +2288,6 @@ PropDefinitions:
     Src: Data Submitter
     #Type: string
     Enum:
-    Term:
       - Origin: caDSR
         Code: '13383448'
         Value: Disease Response Assessment
@@ -2623,7 +2622,12 @@ PropDefinitions:
           Provenance: CMB
           Added: 07-16-24
     Src: Data Submitter
-    Type: string
+    #Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '6765611'
+        Value: Therapeutic Procedure Occurrence Indicator
+        Version: '1'
     #Enum:
     #  - 'Yes'
     #  - 'No'
