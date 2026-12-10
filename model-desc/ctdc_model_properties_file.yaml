@@ -365,12 +365,11 @@ PropDefinitions:
     Src: Data Submitter
     Type:
       value_type: list
-      item_type: string
-    Enum:
-      - Origin: caDSR
-        Code: '11524549'
-        Value: Subject Legal Adult Or Pediatric Study Participant Type
-        Version: '3.00'
+      Enum:
+        - Origin: caDSR
+          Code: '11524549'
+          Value: Subject Legal Adult Or Pediatric Study Participant Type
+          Version: '3.00'
     #Enum:
     #  - Adult
     #  - Pediatric
@@ -447,12 +446,11 @@ PropDefinitions:
     Src: Data Submitter
     Type:
       value_type: list
-      item_type: string
-    Enum:
-      - Origin: caDSR
-        Code: '16002760'
-        Value: Study Administration Funding Agency Organization Name
-        Version: '1'
+      Enum:
+        - Origin: caDSR
+          Code: '16002760'
+          Value: Study Administration Funding Agency Organization Name
+          Version: '1'
     Req: 'No'
   study_organization:
     Desc: The name of the organization which is responsible for the overall scientific and administrative coordination, study monitoring, and data management activities of a particular clinical trial.
@@ -817,12 +815,11 @@ PropDefinitions:
     Src: Data Submitter
     Type:
       value_type: list
-      item_type: string
-    Enum:
-      - Origin: caDSR
-        Code: '12137353'
-        Value: Imaging DICOM Modality Type
-        Version: '1'
+      Enum:
+        - Origin: caDSR
+          Code: '12137353'
+          Value: Imaging DICOM Modality Type
+          Version: '1'
       #Enum: # Reflective of the image types available for CMB participants, all acceptable terms are exactly as used by both IDC and TCIA
       #  - CT
       #  - DX
@@ -876,12 +873,11 @@ PropDefinitions:
     Src: Data Submitter
     Type: 
       value_type: list
-      item_type: string
-    Enum:
-      - Origin: caDSR
-        Code: '14825946'
-        Value: Image Collection Access Type
-        Version: '1'
+      Enum: 
+        - Origin: caDSR
+          Code: '14825946'
+          Value: Image Collection Access Type
+          Version: '1'
       #: # Currently reflective only of the values used by the CMB
       #  - Cloud
       #  - Download
@@ -1093,12 +1089,11 @@ PropDefinitions:
     Src: Data Submitter 
     Type: 
       value_type: list
-      item_type: string
-    Enum:
-      - Origin: caDSR
-        Code: '2192199'
-        Value: Subject Race
-        Version: '1'
+      Enum: #string
+        - Origin: caDSR
+          Code: '2192199'
+          Value: Subject Race
+          Version: '1'
       #Enum: # Currently reflective only of the values used by the CMB
       #  - American Indian or Alaska Native
       #  - Asian
@@ -3672,6 +3667,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '16967966'
+        Value: Assay Quality Control Status
         Version: '1'
     Req: 'No'
   
@@ -3706,6 +3702,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '16964026'
+        Value: Sequencing Library Construction Kit Name
         Version: '1'
     Req: 'No'
   platform:
@@ -3723,6 +3720,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '6347771'
+        Value: Sequencing Library Platform Name
         Version: '1'
     Req: 'No'
   instrument_model:
@@ -3740,6 +3738,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '6352164'
+        Value: Equipment Sequencing Model Name
         Version: '2'
     Req: 'No'
   library_strategy:
@@ -3757,6 +3756,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '6273393'
+        Value: Molecular Analysis Library Sequencing Technique Type
         Version: '2'
     Req: 'No'
   library_selection:
@@ -3774,6 +3774,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '6347743'
+        Value: Sequencing Library Creation Method Type
         Version: '2'
     Req: 'No'
   library_source_material:
@@ -3791,6 +3792,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '15235975'
+        Value: Specimen Material Source
         Version: '1'
     Req: 'No'
   library_source_molecule:
@@ -3808,6 +3810,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '15235981'
+        Value: Specimen Molecule Source
         Version: '1'
     Req: 'No'
   reference_genome_assembly:
@@ -3857,6 +3860,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '11527735'
+        Value: Molecular Analysis Sequencing Library Read Layout Type
         Version: '2'
     Req: 'No'
   coverage:
@@ -3915,6 +3919,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '17006478'
+        Value: Molecular Analysis Enrichment Kit Name
         Version: '1'
     Req: 'No'
   azimuth_reference:
@@ -3932,6 +3937,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '16967933'
+        Value: Molecular Analysis Cell Annotation Azimuth Reference Type
         Version: '1'
     Req: 'No'
   tabula_sapiens_reference:
@@ -4069,6 +4075,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '17003293'
+        Value: Assay Antigen Type
         Version: '1'
     Req: 'No'
  
@@ -4135,6 +4142,7 @@ PropDefinitions:
     Enum:
       - Origin: caDSR
         Code: '16965685'
+        Value: Imaging Positive Detection Model Type
         Version: '1'
     Req: 'No'
 
