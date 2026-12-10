@@ -203,6 +203,8 @@ RETURN DISTINCT n.<property> AS value, count(*) AS records ORDER BY value
 
 **With the result in the PR showing full coverage, MINOR. Without it, or with gaps, MAJOR.** Re-run it at release time if data landed in between. Include any null values previously supplied by `useNullCDE`.
 
+**Automated check:** [`tools/ctdc_enum_coverage.py`](./tools/README.md) runs this check for every converted property at once. It reads the values in the data through the CTDC GraphQL API and the new lists from STS, writes this Cypher for properties the API does not expose, classifies every change since the last release tag against this Rulebook, and recommends the version. Paste its `coverage.md` in the PR as the evidence.
+
 **Residual case, accepted deliberately:** the check protects values *in the data*. A value that was accepted before, is absent from the new list, and was never submitted will now be rejected. This is accepted as MINOR on the condition that **the release notes name the property and state its new value source**.
 
 #### Converting `Term`-only CDE properties to `Enum:` references
