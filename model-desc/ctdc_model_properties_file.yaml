@@ -365,7 +365,7 @@ PropDefinitions:
     Src: Data Submitter
     Type:
       value_type: list
-      Enum:
+      item_type:
         - Origin: caDSR
           Code: '11524549'
           Value: Subject Legal Adult Or Pediatric Study Participant Type
@@ -446,7 +446,7 @@ PropDefinitions:
     Src: Data Submitter
     Type:
       value_type: list
-      Enum:
+      item_type:
         - Origin: caDSR
           Code: '16002760'
           Value: Study Administration Funding Agency Organization Name
@@ -815,7 +815,7 @@ PropDefinitions:
     Src: Data Submitter
     Type:
       value_type: list
-      Enum:
+      item_type:
         - Origin: caDSR
           Code: '12137353'
           Value: Imaging DICOM Modality Type
@@ -873,7 +873,7 @@ PropDefinitions:
     Src: Data Submitter
     Type: 
       value_type: list
-      Enum: 
+      item_type: 
         - Origin: caDSR
           Code: '14825946'
           Value: Image Collection Access Type
@@ -1089,7 +1089,7 @@ PropDefinitions:
     Src: Data Submitter 
     Type: 
       value_type: list
-      Enum: #string
+      item_type: #string
         - Origin: caDSR
           Code: '2192199'
           Value: Subject Race
