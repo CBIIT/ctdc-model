@@ -2,7 +2,7 @@
 
 **Audience:** anyone writing or reviewing property definitions in a CRDC model description file (MDF).
 **Scope:** CRDC-wide. Kept identical in `CBIIT/ctdc-model` and `CBIIT/icdc-model-tool`; update both copies together.
-**Verified against:** `CBIIT/bento-mdf` 0.13.6 (schema and reader, October 2026), `CBIIT/bento-meta` 0.3.3, `CBIIT/bento-edps`, and the MDB and Data Hub teams' answers in #data-modeling through November 2026. Every example was parsed with those versions; every anti-pattern in Section 11 was tested to show which tool catches it.
+**Verified against:** `CBIIT/bento-mdf` 0.13.6 (schema and reader, October 2026), `CBIIT/bento-meta` 0.3.3, `CBIIT/bento-edps`, and the MDB and Data Hub teams' answers in #data-modeling through December 2026. Every example was parsed with those versions; every anti-pattern in Section 11 was tested to show which tool catches it.
 
 ## How this fits with the other owner documents
 
@@ -29,7 +29,8 @@
 | One value from a **caDSR CDE's** permissible values | `Term:` for meaning **plus** an `Enum:` reference to the same CDE | 6.2, 8.2 |
 | One value from a **shared CRDC value set** | EDP reference | 8.2 |
 | Several values per record | `Type: {value_type: list, ...}` around any of the above | 4.4 |
-| Standard null values ("Unknown", "Not Reported") added to a value list | `useNullCDE: Yes` inside the caDSR `Term:` entry | 7 |
+| Standard null values ("Unknown", "Not Reported") added to a literal `Enum:` or a caDSR CDE reference | `useNullCDE: Yes` inside the caDSR `Term:` entry | 7 |
+| Standard null values on a property that references a **CRDC EDP** | Add the null values to the EDP itself in `CBIIT/bento-edps`; `useNullCDE` has no effect | 7 |
 | To define a shared CRDC value set | EDP definition in `CBIIT/bento-edps` | 8.3 |
 
 ---
@@ -429,7 +430,8 @@ It passes the schema (it is a string), but it means the property has no real def
 
 Rules:
 
-* *It adds to a value list.* It works with a literal `Enum:` or an `Enum:` reference. On a `Type: string` property it adds nothing, because free text already accepts any value.
+* *It adds to a literal `Enum:` or a caDSR CDE reference.* On a `Type: string` property it adds nothing, because free text already accepts any value.
+* *It has no effect on a CRDC EDP reference* (`Enum:` with `Origin: CRDC`), confirmed by the MDB team in December 2026. bento-mdf still records the tag, but the null values are not added to the EDP's list. For an EDP-backed property, include the null values in the EDP itself in `CBIIT/bento-edps` (its `edp-props.yml` `Enum:` and `terms.yml`). That changes the EDP's permissible values, so per the `bento-edps` README it also takes a new EDP version, and the property's reference moves to that version (Rulebook, Section 4.4).
 * *Requiredness is independent.* A `Req: 'Yes'` property can use null values; a submitter then supplies "Not Reported" rather than leaving the cell empty.
 * *Placement, verified against bento-mdf 0.13.6:*
 
@@ -740,6 +742,7 @@ Each row was tested against bento-mdf 0.13.6. "Nothing" means the mistake reache
 | One-value `Enum:` whose value starts with `/` | Passes | :x: Error (treated as a file path) | |
 | **`useNullCDE` at the property level** | Passes | **Silently ignored** | Null values not accepted |
 | **`useNullCDE` on a non-caDSR term** | Passes | **Silently ignored** | Null values not accepted |
+| **`useNullCDE` on a property whose `Enum:` references a CRDC EDP** | Passes | Recorded as a tag | Null values not accepted; add them to the EDP (Section 7) |
 | `Type: Common Data Element` (or another invented type) | :x: Error | Accepted as-is | The Portal falls back to string: free text |
 | **Enumerated CDE in `Term:` only, with `Type: string`** | Passes | Passes | **Free text: the CDE's values are not enforced** |
 | **`Code: 'TBD'`** | Passes | Passes | **No real definition; as an `Enum:` reference, validation fails** |
