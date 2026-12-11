@@ -1525,23 +1525,13 @@ PropDefinitions:
         Tags:
           Provenance: CMB
           Added: 05-28-24
+        useNullCDE: Yes
     Src: Data Submitter
-    Type: string
-    #Enum: # Currently reflective only of values used in the v5 CMB data submission
-    #  - Acute Myeloid Leukemia Not Otherwise Specified  # meddra code 10000884
-    #  - Adenocarcinoma of the Gastroesophageal Junction # meddra code 10066354
-    #  - Colorectal Carcinoma                            # meddra code 10010029
-    #  - Gastric Carcinoma                               # meddra code 10017760
-    #  - Invasive Breast Carcinoma                       # meddra code 10006190 NEW
-    #  - Melanoma                                        # meddra code 10053571 
-    #  - Non-Small Cell Lung Carcinoma                   # meddra code 10029514
-    #  - Ovarian Carcinoma                               # meddra code 10033159 NEW
-    #  - Plasma Cell Myeloma                             # meddra code 10028566 
-    #  - Prostate Carcinoma                              # meddra code 10036910 
-    #  - Small Cell Lung Carcinoma                       # meddra code 10041071
-    #  - Esophageal Carcinoma                            # meddra code 10030157
-    #  - Fallopian Tube Carcinoma                        # meddra code 10016180
-    #  - Primary Peritoneal Carcinoma                    # meddra code 10026669
+    Enum:
+      - Origin: CRDC
+        Code: 'CRDC0010'
+        Value: Official list of CTEP disease terms
+        Version: '1'
     Req: 'No'
   meddra_disease_code:
     Desc: The MedDRA code describing a medical condition and/or anatomic location.
