@@ -563,6 +563,10 @@ def verdict(row, observed, pvinfo):
     return "GAPS", missing, case_only
 
 
+REPORT_FIELDS = ["property", "before", "origin", "code", "version", "type_change", "useNullCDE",
+                 "verdict", "distinct_values", "records_with_value", "studies", "pv_status",
+                 "pv_count", "missing_values"]
+
 CYPHER = """// {prop}: rows with a value, then distinct values (Rulebook 4.4)
 MATCH (n) WHERE n.{prop} IS NOT NULL RETURN labels(n) AS node, count(*) AS records;
 MATCH (n) WHERE n.{prop} IS NOT NULL
@@ -645,7 +649,7 @@ def main():
             cypher.append(CYPHER.format(prop=r["property"]))
 
     with open(out / "coverage.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(report[0].keys()))
+        w = csv.DictWriter(f, fieldnames=REPORT_FIELDS)
         w.writeheader()
         w.writerows(report)
     with open(out / "gaps.csv", "w", newline="") as f:
@@ -716,6 +720,9 @@ def main():
           "", "## Results", "",
           "| Property | Before | New source | Verdict | Values | Records | Studies | Missing |",
           "|---|---|---|---|---|---|---|---|"]
+    if not report:
+        md[-2:] = ["No property moves to a value list in this change, so there is nothing to check for "
+                   "coverage. The version recommendation above still covers every other change."]
     for r in report:
         md.append(f"| `{r['property']}` | {r['before']} | {r['origin']} {r['code']} v{r['version']} | "
                   f"{r['verdict']} | {r['distinct_values']} | {r['records_with_value']} | {r['studies']} | "
