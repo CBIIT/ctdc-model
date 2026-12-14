@@ -1519,19 +1519,18 @@ PropDefinitions:
     Desc: Diagnosis Disease NCI CTEP Simplified Disease Classification Terminology Name
     Term:
       - Origin: caDSR
-        #Code: '16464896'
+        Code: '16464896'
         Value: Diagnosis Disease
-        #Version: '1'
+        Version: '1'
         Tags:
           Provenance: CMB
           Added: 05-28-24
-        useNullCDE: Yes
     Src: Data Submitter
     Enum:
       - Origin: CRDC
         Code: 'CRDC0010'
         Value: Official list of CTEP disease terms
-        Version: '1'
+        Version: '2'
     Req: 'No'
   meddra_disease_code:
     Desc: The MedDRA code describing a medical condition and/or anatomic location.
