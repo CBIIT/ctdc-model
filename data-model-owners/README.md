@@ -7,6 +7,7 @@ Reference material for people who own, change, or release the CTDC data model. S
 | [Owner's Guide](./owner-guide.md) | What happens to the model after you merge to `develop` or tag a release: how the CRDC Submission Portal picks it up, which environments see what, and what gets published. Shared across CRDC commons |
 | [Contribution SOP](./contribution-sop.md) | The step-by-step process for a model change in this repository, from Jira ticket to verified release on `prod` |
 | [Versioning Rulebook](./versioning-rulebook.md) | Whether a change is MAJOR, MINOR, or PATCH, including caDSR CDE binding changes, plus an audit of past releases and open findings |
+| [Coverage check tool](./tools/README.md) | Whether a change that adds a value list breaks data already in CTDC, and which version it needs. Produces the evidence the Rulebook asks for in a PR |
 | [MDF Property Playbook](./mdf-property-playbook.md) | How to write a correct property block: types, units, enumerations, caDSR `Term` bindings, `useNullCDE`, and EDPs, with tested examples and the mistakes each validator catches. Shared across CRDC commons |
 
 **Maintenance:** `owner-guide.md` and `mdf-property-playbook.md` are kept identical in `CBIIT/ctdc-model` and `CBIIT/icdc-model-tool`; change both together. The SOP and Rulebook are specific to this repository but share structure with the other commons' copies, so a process change usually belongs in both.

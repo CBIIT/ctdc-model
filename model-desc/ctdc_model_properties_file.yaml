@@ -1519,29 +1519,18 @@ PropDefinitions:
     Desc: Diagnosis Disease NCI CTEP Simplified Disease Classification Terminology Name
     Term:
       - Origin: caDSR
-        Code: '16464896' #'4723846'
+        Code: '16464896'
         Value: Diagnosis Disease
         Version: '1'
         Tags:
           Provenance: CMB
           Added: 05-28-24
     Src: Data Submitter
-    Type: string
-    #Enum: # Currently reflective only of values used in the v5 CMB data submission
-    #  - Acute Myeloid Leukemia Not Otherwise Specified  # meddra code 10000884
-    #  - Adenocarcinoma of the Gastroesophageal Junction # meddra code 10066354
-    #  - Colorectal Carcinoma                            # meddra code 10010029
-    #  - Gastric Carcinoma                               # meddra code 10017760
-    #  - Invasive Breast Carcinoma                       # meddra code 10006190 NEW
-    #  - Melanoma                                        # meddra code 10053571 
-    #  - Non-Small Cell Lung Carcinoma                   # meddra code 10029514
-    #  - Ovarian Carcinoma                               # meddra code 10033159 NEW
-    #  - Plasma Cell Myeloma                             # meddra code 10028566 
-    #  - Prostate Carcinoma                              # meddra code 10036910 
-    #  - Small Cell Lung Carcinoma                       # meddra code 10041071
-    #  - Esophageal Carcinoma                            # meddra code 10030157
-    #  - Fallopian Tube Carcinoma                        # meddra code 10016180
-    #  - Primary Peritoneal Carcinoma                    # meddra code 10026669
+    Enum:
+      - Origin: CRDC
+        Code: 'CRDC0010'
+        Value: Official list of CTEP disease terms
+        Version: '2'
     Req: 'No'
   meddra_disease_code:
     Desc: The MedDRA code describing a medical condition and/or anatomic location.
@@ -3767,16 +3756,15 @@ PropDefinitions:
         Version: '1'
     Req: 'No'
  
-# Cell Based Assay Node
-  cell_based_assay_record_id:
-    Desc: A sequence of characters used to identify the cell based assay conducted
-      on the biospecimen.                                                                               
+# Tissue Imaging Assay Node
+  tissue_imaging_assay_record_id:
+    Desc: A sequence of characters used to identify the tissue imaging assay conducted on the biospecimen.
     Src: Data Submitter
     Type: string
     Req: 'Yes'
-    Key: true 
+    Key: true
   fluor_wavelength:
-    Desc: The specific fluor wavelength used in the cell based assay. 
+    Desc: The specific fluor wavelength used in the tissue imaging assay.
     Term:
       - Origin: caDSR
         Code: '17033749'
@@ -3788,8 +3776,8 @@ PropDefinitions:
     Src: Data Submitter
     Type: integer
     Req: 'No'
-  antibody_used_for_cell_based_assay:
-    Desc: The specific antibody used in the cell based assay. 
+  antibodies_used_for_tissue_imaging_assay:
+    Desc: The antibodies used to stain the tissue section in the tissue imaging assay.
     Term:
       - Origin: caDSR
         Code: '16964035'
@@ -3799,10 +3787,12 @@ PropDefinitions:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
     Src: Data Submitter
-    Type: string
+    Type:
+      value_type: list
+      item_type: string
     Req: 'No'
   roi_id: 
-    Desc: The region of interest identifier used in the cell based assay. 
+    Desc: The region of interest identifier used in the tissue imaging assay.
     Term:
       - Origin: caDSR
         Code: '16965682'
@@ -3815,7 +3805,7 @@ PropDefinitions:
     Type: string
     Req: 'No'
   positive_cell_detection:
-    Desc: The model used for positive cell detection used in the cell based assay. 
+    Desc: The model used for positive cell detection in the tissue imaging assay.
     Term:
       - Origin: caDSR
         Code: '16965685'
