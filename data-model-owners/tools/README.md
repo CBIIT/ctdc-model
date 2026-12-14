@@ -6,8 +6,8 @@ Run this on any model change that moves a property to a value list (`Type:` to `
 
 It answers two questions per property:
 
-1. **Does CTDC hold any data for it?** If not, escape hatch 1 applies (Rulebook §6).
-2. **If it does, is every value in the data inside the new list?** If so, escape hatch 2 applies (the §4.4 coverage check).
+1. **Does CTDC hold any data for it?** If not, escape hatch 1 applies (Rulebook Section 6).
+2. **If it does, is every value in the data inside the new list?** If so, escape hatch 2 applies (the Section 4.4 coverage check).
 
 It then classifies every change between the last release tag and the branch against the Rulebook, applies the escape hatches the evidence supports, and recommends the next version.
 
@@ -28,7 +28,7 @@ On the NIH VPN, with Python 3.10 or later:
 ```bash
 python3 -m pip install requests pyyaml
 R=https://raw.githubusercontent.com/CBIIT/ctdc-model
-LAST=4.8.0          # the last release tag, not develop (Rulebook §3)
+LAST=4.8.0          # the last release tag, not develop (Rulebook Section 3)
 BRANCH=CTDC-1234    # the branch under review
 python3 data-model-owners/tools/ctdc_enum_coverage.py \
   --old       $R/$LAST/model-desc/ctdc_model_properties_file.yaml \
@@ -73,4 +73,4 @@ To resolve pending items, have someone with Memgraph access run `not_in_api.cyph
 
 * `useNullCDE` null values do not appear in the STS CDE list, so a missing `Not Applicable` or `Not Reported` on a `useNullCDE` property is flagged in `gaps.csv` (`useNullCDE_may_cover`) for a person to check.
 * Node renames and relationship changes are marked pending until someone counts the node's records.
-* A `Term:` change is classified MINOR. If it redefines the property (a different concept, unit, or scale), round it up to MAJOR by hand (Rulebook §4.4).
+* A `Term:` change is classified MINOR. If it redefines the property (a different concept, unit, or scale), round it up to MAJOR by hand (Rulebook Section 4.4).

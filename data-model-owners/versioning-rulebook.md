@@ -22,7 +22,7 @@
 | Change `Type`: any change, including `string` to a list, adding or changing `units`, or "fixing" it | **MAJOR** | Values cast, store, and query differently |
 | `Enum:` value added | **MINOR** | Vocabulary expands; old values still valid |
 | `Enum:` value removed, commented out, or respelled | **MAJOR** | Previously valid data now fails validation |
-| `Type:` replaced by an `Enum:` (literal or reference) | **MAJOR**, or **MINOR** with the coverage check | Narrows from free text to a list; see §4.4 |
+| `Type:` replaced by an `Enum:` (literal or reference) | **MAJOR**, or **MINOR** with the coverage check | Narrows from free text to a list; see Section 4.4 |
 | `Enum:` replaced by `Type: string` | **MINOR** | Relaxes to free text |
 | `Enum:` reference swapped, or moved to a later caDSR CDE version | **MAJOR**, or **MINOR** with the coverage check | A different value set, or one that may have lost values |
 | Add `useNullCDE: Yes` to a property with a value list | **MINOR** | Adds null values |
@@ -129,7 +129,7 @@ Three procedural rules:
 | Add a node | MINOR | Add its relationships in the same release |
 | Remove a node | MAJOR | |
 | Rename a node | MAJOR | Remove plus add. The old label disappears from the graph |
-| Add a property to a node's `Props:` list | Follows the property's own `Req` (§4.2) | The `Props:` entry and the `PropDefinitions:` entry go in the same PR |
+| Add a property to a node's `Props:` list | Follows the property's own `Req` (Section 4.2) | The `Props:` entry and the `PropDefinitions:` entry go in the same PR |
 | Remove a property from `Props:`, leaving its definition | MAJOR | The property is gone from the node's template |
 | Change `Tags` (`Category`, `Assignment`, `Class`) | PATCH | Navigator grouping only |
 | Change `Tags: Template` from `'Yes'` to `'No'` or back | MINOR | Changes the submission template the study receives |
@@ -140,7 +140,7 @@ Three procedural rules:
 |---|---|---|
 | Add a property, `Req: 'No'` or `Preferred` | MINOR | The normal way to grow the model |
 | Add a property, `Req: 'Yes'` | **MAJOR** | Every existing file now lacks a required column. Sanctioned path: add as `Preferred` in a MINOR, tighten to `'Yes'` in the next MAJOR |
-| Remove a property, required or optional | MAJOR | Deprecate first (§7). Escape hatch 1 applies if it never held data |
+| Remove a property, required or optional | MAJOR | Deprecate first (Section 7). Escape hatch 1 applies if it never held data |
 | Rename a property | MAJOR | Reusing an old name for a new meaning is the worst case: old files still validate but now mean something else |
 | `Req` loosened (`'Yes'` to `Preferred` or `'No'`) | MINOR | |
 | `Req` between `Preferred` and `'No'` | MINOR | Neither fails validation, but submitter guidance changes |
@@ -173,12 +173,12 @@ The multiplicity ladder, most to least permissive: `many_to_many`, then `one_to_
 
 > **Changing *which list* a property validates against is breaking. Moving to a later version of the same list is not, unless that version removes values.**
 
-Since early September 2026 only `Type:` and `Enum:` decide what validates (§1.1). A property's `Term:` is meaning, not values.
+Since early September 2026 only `Type:` and `Enum:` decide what validates (Section 1.1). A property's `Term:` is meaning, not values.
 
 | What the diff shows | Bump | Notes |
 |---|---|---|
 | `Type:` (free text or number) replaced by an `Enum:` reference or a literal `Enum:` | **MAJOR**, or **MINOR** with the coverage check | The property narrows from "anything" to a list. This is the change CTDC makes when it converts `Term`-only CDE properties to `Enum:` references |
-| `Enum:` reference or literal `Enum:` replaced by `Type: string` | **MINOR** | Relaxes to free text. Escalate under §5.5's consumer conditions |
+| `Enum:` reference or literal `Enum:` replaced by `Type: string` | **MINOR** | Relaxes to free text. Escalate under Section 5.5's consumer conditions |
 | Literal `Enum:` replaced by an `Enum:` reference | **MAJOR**, or **MINOR** with the coverage check | A different authority: the referenced set must contain every value in the data |
 | `Enum:` reference replaced by a literal `Enum:` | **MAJOR**, or **MINOR** with the coverage check | Same check, in the other direction |
 | `Enum:` reference swapped to a different `Code:` or `Origin:` | **MAJOR**, or **MINOR** with the coverage check | A different value set |
@@ -231,7 +231,7 @@ Models written before September 2026 (CTDC especially) have many properties with
 
 ## 5. Enums: the detailed rules
 
-Every `Enum:` validates (§1.1), so these rules apply to every property with a literal `Enum:`. Changes to `Enum:` references are covered in §4.4.
+Every `Enum:` validates (Section 1.1), so these rules apply to every property with a literal `Enum:`. Changes to `Enum:` references are covered in Section 4.4.
 
 ### 5.1 Adding a value: **MINOR**
 
@@ -255,7 +255,7 @@ On an unbound property this makes it free text: a relaxation. Escalate to **MAJO
 
 ### 5.6 Adding an `Enum:` to a free-text property: **MAJOR**
 
-A property that accepted any string now accepts a list. **Exception, with evidence:** MINOR if the property never held data, or if every distinct value ever submitted is in the new list (the §4.4 query, pasted in the PR).
+A property that accepted any string now accepts a list. **Exception, with evidence:** MINOR if the property never held data, or if every distinct value ever submitted is in the new list (the Section 4.4 query, pasted in the PR).
 
 ### 5.7 Reordering values: **PATCH**
 
@@ -271,7 +271,7 @@ No effect on validation. Check whether the Navigator or application renders valu
    LAST=$(git tag -l '[0-9]*.[0-9]*.[0-9]*' | sort -V | tail -n 1)
    git diff "$LAST"..origin/develop -- model-desc/ctdc_model_file.yaml model-desc/ctdc_model_properties_file.yaml
    ```
-2. **Classify every hunk** with §4 and §5. A scratch table of change to class is enough. For any `Enum:` hunk, check the `Code:` first.
+2. **Classify every hunk** with Sections 4 and 5. A scratch table of change to class is enough. For any `Enum:` hunk, check the `Code:` first.
 3. **Take the maximum:** MAJOR over MINOR over PATCH.
 4. **Apply the bump**, resetting lower digits.
 5. **Write the release notes from the same table**, so notes and number cannot disagree. Every MAJOR-class item gets a `**Breaking change**: <what stops validating>` line. Every disabled CDE gets a line naming the property and stating that its accepted values are now the model's list.
@@ -280,8 +280,8 @@ No effect on validation. Check whether the Navigator or application renders valu
 
 Both replace a guess with a query, and both require the result in the PR.
 
-1. **No submitted data.** Any MAJOR in §4 or §5 drops to MINOR if the property holds nothing: `MATCH (n) WHERE n.<property> IS NOT NULL RETURN count(*)` returns 0.
-2. **Coverage on a change of value source** (§4.4): the new list contains every value in the data.
+1. **No submitted data.** Any MAJOR in Section 4 or 5 drops to MINOR if the property holds nothing: `MATCH (n) WHERE n.<property> IS NOT NULL RETURN count(*)` returns 0.
+2. **Coverage on a change of value source** (Section 4.4): the new list contains every value in the data.
 
 ### When there is genuine disagreement
 
@@ -315,7 +315,7 @@ Copy into the description of the `develop` to `prod` pull request.
 
 **Classification**
 - [ ] Diffed against the last release tag, not the previous commit
-- [ ] Every change classified per §4 and §5; the maximum sets the bump
+- [ ] Every change classified per Sections 4 and 5; the maximum sets the bump
 - [ ] Any `Type` change, `Req` tightening, removal, or rename flagged, and the release is MAJOR
 - [ ] Any `Type:` to `Enum:` change, `Enum:` reference swap, or caDSR version bump in a reference: coverage query in the PR, or MAJOR
 - [ ] Any `Enum:` to `Type: string` change: release note says the field is now unvalidated
@@ -343,7 +343,7 @@ Each is a finding about the repository as of November 2026, not a rule.
 
 | # | Finding | Evidence | Suggested action |
 |---|---|---|---|
-| 0 | **Up to 147 CDE-annotated properties accept free text** | 190 properties carry a caDSR `Code:` in `Term:`; none has an `Enum:` reference. 142 are `Type: string` and 5 are lists of strings. Since EDPs launched in early September 2026, the Portal does not read `Term:` for values (§1.1); the MDB team confirmed this in #data-modeling for `assessment_timepoint` | Identify which of those CDEs are enumerated in caDSR, then convert them to `Enum:` references under §4.4, starting with properties used by active submissions |
+| 0 | **Up to 147 CDE-annotated properties accept free text** | 190 properties carry a caDSR `Code:` in `Term:`; none has an `Enum:` reference. 142 are `Type: string` and 5 are lists of strings. Since EDPs launched in early September 2026, the Portal does not read `Term:` for values (Section 1.1); the MDB team confirmed this in #data-modeling for `assessment_timepoint` | Identify which of those CDEs are enumerated in caDSR, then convert them to `Enum:` references under Section 4.4, starting with properties used by active submissions |
 | 1 | **CI does not run on `develop` to `prod` pull requests, and `test_val.py` cannot run** | `.github/workflows/model-test-and-deploy.yml` triggers on pull requests to `main`, `master`, `develop` and pushes to `main`, `master`; this repository has none of `main`, `master`. `model-desc/test_val.py` imports `MDFValidate` from `bento-mdf/validators/mdf-validate`, which does not exist in the pinned submodule | Add `prod` to both trigger lists, and replace `test_val.py` with the `test_mdf` command. Until then, reviewers validate locally with `test_mdf` (SOP, Section 8) |
 | 2 | **Three versions exist only in the lower tiers** | `1.23.0`, `2.1.1`, and `3.9.1` have release notes and appear in the Dev/QA version lists, but have no tag and never reached Stage or Prod. The `3.9.1` change (`Req: Preferred` to `'No'`) shipped inside `3.10.0` | Annotate those release-notes entries with the version that actually carried their content |
 | 3 | **Four properties carry `Code: 'TBD'`** | `dates_of_conduct`, `consent_group_id`, `immune_assay_record_id`, `cell_based_assay_record_id` | Bind a real CDE or remove the `Term:` entry. Validation is unaffected today (`Term:` is not read for values), so this is a MINOR metadata fix |
@@ -411,7 +411,7 @@ Measured from `prod` at `Version: v4.1.1` (November 2026):
 | `Req: 'No'` / `'Yes'` / undeclared | 151 / 66 / 1 |
 | Relationship ends covered by a `Mul:` | 30 of 30 (27 from relationship-level `Mul:`, 3 from end-level) |
 
-The practical consequence: **only 8 CTDC properties validate against a value list today.** The 147 text and list properties annotated with a CDE accept any value, which is finding 0. Converting the enumerated ones to `Enum:` references is the main versioning work ahead, governed by §4.4.
+The practical consequence: **only 8 CTDC properties validate against a value list today.** The 147 text and list properties annotated with a CDE accept any value, which is finding 0. Converting the enumerated ones to `Enum:` references is the main versioning work ahead, governed by Section 4.4.
 
 ---
 
@@ -419,14 +419,14 @@ The practical consequence: **only 8 CTDC properties validate against a value lis
 
 These are conventions, not deductions. Agree to them explicitly rather than inheriting them from a document.
 
-1. **The value-source rule** (§4.4): changing which list validates is MAJOR unless the coverage check proves no data is lost; that applies to `Term`-only properties converted to `Enum:` references.
+1. **The value-source rule** (Section 4.4): changing which list validates is MAJOR unless the coverage check proves no data is lost; that applies to `Term`-only properties converted to `Enum:` references.
 2. **A later caDSR CDE version in an `Enum:` reference is treated like a new list**, because caDSR versions CDEs when values are removed.
 3. **`Term:` changes are MINOR** (meaning metadata), **MAJOR when they redefine the property.**
 4. **The residual tightening is accepted with a release-note line** when the coverage check passes.
 5. **Every `Type` change is MAJOR**, including string to list, with no "obvious fix" exemption.
 6. **Adding a `Req: 'Yes'` property is MAJOR**; the sanctioned path is `Preferred` first.
 7. **Round up when in doubt.**
-8. **Who signs the consumer-impact check** in §5.5: proposed, the frontend lead and the ingestion lead.
+8. **Who signs the consumer-impact check** in Section 5.5: proposed, the frontend lead and the ingestion lead.
 9. **Release-cycle bump timing:** the version moves at the first merge of a cycle, not at release time (Contribution SOP, Section 4).
 
 ### Worth building next
