@@ -3310,12 +3310,12 @@ PropDefinitions:
         Tags:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
+        useNullCDE: Yes
     Src: Data Submitter
-    Type: string
-    #Enum: 
-    #  - Next Generation Sequencing
-    #  - Immune
-    #  - Cell Based
+    Enum:
+      - Origin: caDSR
+        Code: '17137242'
+        Version: '1'
     Req: 'Yes'
   assay_type: 
     Desc: The type of assay method or technology utilized to determine the amount of a particular constituent in a sample or the biological properties or activity of the sample.
