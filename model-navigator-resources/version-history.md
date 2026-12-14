@@ -1,7 +1,8 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
 # Data Model version 4.10.0
-* `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2 (CTEP SDC v10 disease terms plus standard null values)
+* `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2 (CTEP SDC v10 disease terms plus standard null values) instead of accepting free text. Values already loaded for CMB are being remapped to these terms before the next data load.
+* Includes the 4.9.0 changes below, which were not released separately.
 
 # Data Model version 4.9.0
 * Renames the `cell_based_assay` node to `tissue_imaging_assay`, so that it records assays in the Tissue Imaging assay category (no assay data has been submitted to CTDC):
