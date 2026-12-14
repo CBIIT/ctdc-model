@@ -3,7 +3,7 @@
 # Lower case names are labels for the entities
 Handle: CTDC
 
-Version: v4.10.0
+Version: v5.0.0
 
 Nodes:
   # node:
@@ -565,6 +565,7 @@ Relationships:
       #   Dst: participant
       - Src: participant
         Dst: consent_group
+        Req: true
     Props: null
   #of_specimen:
     #Mul: many_to_one
