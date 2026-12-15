@@ -2971,12 +2971,11 @@ PropDefinitions:
     Type: string  #Should be an Uberon Code
     Req: 'Yes'
   tissue_category:
-    Desc: A text term based on categorization of cytologic atypia found in cellular
-      molecules, cells, tissues, organs, body fluids, or body excretory products.
+    Desc: A term that describes whether the site from which the tissue sample originated is from normal cells, the tumor, or an area surrounding the tumor.
     Term:
       - Origin: caDSR
         Code: '14688604'
-        Value: Specimen Neoplasm Category
+        Value: Specimen Source Location Category
         Version: '2'
         Tags:
           Provenance: CMB 
