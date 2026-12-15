@@ -43,7 +43,14 @@ A property defined in the properties file but missing from a node's `Props:` lis
 
 ## 4. Making a change
 
-1. **Confirm there is a Jira ticket** for the work.
+1. **Confirm there is a Jira ticket** for the work. Start the ticket summary with the prefix that matches the work:
+
+   | Prefix | Use for |
+   |---|---|
+   | `Internal Data Modeling:` | Changes to the model files or Navigator resources under `model-desc/` or `model-navigator-resources/` |
+   | `Data Model Tooling:` | Changes under `data-model-owners/` only, such as the owner tools and these owner documents, with no model change and no version bump |
+
+   Example: `Data Model Tooling: Count NullCDE values as allowed in the coverage check`. The PR title then puts the ticket number in front: `CTDC-####: Data Model Tooling: <brief description>`.
 
 2. **Start from an up-to-date `develop`:**
 
@@ -151,7 +158,7 @@ Feature branches never carry their own version bumps.
 ## 6. Pull request checklist
 
 - [ ] Jira ticket linked; changes limited to that ticket's scope
-- [ ] PR title follows `CTDC-####: <brief description>`; commit messages carry the ticket number
+- [ ] PR title follows `CTDC-####: <prefix>: <brief description>`, using the ticket's summary prefix (Section 4, step 1); commit messages carry the ticket number
 - [ ] New properties appear in both the properties file and a node's `Props:` list
 - [ ] No new files under `model-desc/` or `model-navigator-resources/` other than model and Navigator files
 - [ ] No `Code: 'TBD'`
