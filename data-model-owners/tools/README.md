@@ -17,6 +17,7 @@ It then classifies every change between the last release tag and the branch agai
 |---|---|---|
 | Values in the data | Public CTDC GraphQL API: the resolvers behind the study page Clinical Data tab (`clinicalData`, `clinicalTrialData`) and the Explore tables (`participantOverview`, `biospecimenOverview`, `fileOverview`) | Metadata is open access, so no token is needed. The API exposes only some properties; the rest are reported as `NOT_IN_API` |
 | Permissible values | STS v2: `/terms/cde-pvs/{code}/{version}/pvs` for caDSR CDEs and `/edp/{origin}/{id}/{version}/terms` for CRDC EDPs | STS is reachable only on the NIH VPN |
+| Null values | The caDSR NullCDE (16476366 v1), from the same STS route | Added to the allowed list for any property whose caDSR `Term:` sets `useNullCDE: Yes`, because MDB adds them when STS and the Data Hub serve the property. Not added for EDP-backed properties: an EDP must include its null values itself |
 | Properties the API cannot see | Memgraph, through the Cypher the script writes to `not_in_api.cypher` | Feed the results back with `--graph-json` |
 
 The script only reads: it sends GraphQL queries and HTTP GETs, and changes nothing.
@@ -71,6 +72,6 @@ To resolve pending items, have someone with Memgraph access run `not_in_api.cyph
 
 ### Known limits
 
-* `useNullCDE` null values do not appear in the STS CDE list, so a missing `Not Applicable` or `Not Reported` on a `useNullCDE` property is flagged in `gaps.csv` (`useNullCDE_may_cover`) for a person to check.
+* For a `useNullCDE` property, the list the tool checks against is the CDE's own values plus the NullCDE values, which is what STS and the Data Hub serve. Comparing a raw CDE list with STS will show the 14 extra null values; that is expected. If the NullCDE values cannot be fetched, `pv_status` says so and null values may show as gaps.
 * Node renames and relationship changes are marked pending until someone counts the node's records.
 * A `Term:` change is classified MINOR. If it redefines the property (a different concept, unit, or scale), round it up to MAJOR by hand (Rulebook Section 4.4).
