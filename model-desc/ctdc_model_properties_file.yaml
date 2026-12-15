@@ -922,8 +922,8 @@ PropDefinitions:
         Tags:
           Provenance: CMB
           Added: 07-16-24
-    Src: CMB
-    Term:
+    Src: Data Submitter
+    Enum:
       - Origin: caDSR
         Code: '14735825'
         Value: Person Radiology Report Available Indicator
@@ -1132,7 +1132,7 @@ PropDefinitions:
         Tags:
           Provenance: CMB
           Added: 5-31-24  
-    Src: CMB
+    Src: Data Submitter
     Type: string
     Req: 'No'
   highest_level_of_education:
@@ -1475,7 +1475,7 @@ PropDefinitions:
     #    Version: '1'
     #    Tags:
     #      Provenance: DSS
-    Src: CMB
+    Src: Data Submitter
     Type: string  #value must be a valid ICD-10-CM code
     Req: 'No'
   ctep_disease_term:
