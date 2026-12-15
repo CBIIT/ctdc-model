@@ -297,14 +297,6 @@ PropDefinitions:
     Req: 'Yes'
   dates_of_conduct:
     Desc: The time span over which the study/trial was/is being conducted.
-    Term:
-      - Origin: caDSR
-        Code: 'TBD'
-        Value: TBD
-        Version: '1'
-        Tags:
-          Provenance: CIDC
-          Added: 10-14-25
     Src: Data Submitter
     Type: string
     Req: 'Yes'
