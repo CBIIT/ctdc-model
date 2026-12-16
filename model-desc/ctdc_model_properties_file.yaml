@@ -1484,7 +1484,7 @@ PropDefinitions:
       - Origin: caDSR
         Code: '16464896'
         Value: Diagnosis Disease
-        Version: '1'
+        Version: '2'
         Tags:
           Provenance: CMB
           Added: 05-28-24
@@ -2476,7 +2476,11 @@ PropDefinitions:
           Added: 05-29-24
         useNullCDE: Yes
     Src: Data Submitter
-    Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '7063755'
+        Value: Procedure Domain Radiation Therapy Administration Extent
+        Version: '1'
     Req: 'Yes'
   radiotherapy_start_date:
     Desc: The number of days from the date of enrollment to the date of treatment
@@ -2768,6 +2772,7 @@ PropDefinitions:
       - Not Evaluable
       - Not Otherwise Specified
       - Not Reported
+      - Not Specified
       - Response Declined
       - Technical Problem 
       - Temporarily Unavailable
@@ -2833,7 +2838,11 @@ PropDefinitions:
           Provenance: CMB
         useNullCDE: Yes
     Src: Data Submitter
-    Type: string
+    Enum:
+      - Origin: caDSR
+        Code: '16323957'
+        Value: Specimen Preservation Procedure Medium
+        Version: '1'
   anatomical_collection_site:
     Desc: The location within the body from which a specimen was originally obtained
       as captured in the Uberon identifier.
@@ -2861,12 +2870,11 @@ PropDefinitions:
           Added: 06-03-24
         useNullCDE: Yes
     Src: Data Submitter
-    Type: string
-    #Enum: #Acceptable values taken straight from the CMB Catalog Site.
-    #  - Metastatic
-    #  - Normal
-    #  - Primary
-    #  - Adjacent Non-Tumor
+    Enum:
+      - Origin: caDSR
+        Code: '14688604'
+        Value: Specimen Source Location Category
+        Version: '2'
     Req: 'No'
   icd_o_3_tissue_morphology:
     Desc: The coded result of analyzing the microscopic anatomy of normal and abnormal cells and tissues of the specimen by examining a thin slice (section) under a light (optical) or electron microscope. The code represents the histology of the disease using the third edition of the International Classification of Diseases for Oncology.
