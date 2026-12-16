@@ -113,6 +113,17 @@ Feature branches never carry their own version bumps.
 
 ## 5. Releasing
 
+```mermaid
+flowchart TD
+    A["Feature branch CTDC-####"] -->|"pull request"| B["develop"]
+    B -->|"hourly sync"| C["Check in Dev and QA"]
+    C -->|"release pull request"| D["prod"]
+    D -->|"push the tag"| E["Release tag, for example 4.2.0"]
+    E -->|"hourly sync"| F["Check in Stage and Prod"]
+```
+
+**The tag is the release.** Stage and Prod do not change when `develop` merges into `prod`, so validate them after tagging, not before.
+
 1. **Decide the version number.** Diff `develop` against the last release tag and classify the net change with the [Versioning Rulebook](./versioning-rulebook.md):
 
    ```bash
@@ -147,13 +158,7 @@ Feature branches never carry their own version bumps.
 
 7. **Verify Stage and Prod** (Owner's Guide, Section 9). The model reaches the Navigator within the hour; its permissible values arrive only after MDB loads the tag (a daily job) and promotes it (nightly), so a tag pushed late in the day may not have values until the next morning. Do not announce the release until `cache/content.json` on both the `stage` and `prod` branches of `CBIIT/crdc-datahub-models` shows the new version **and** STS returns values for the changed properties. If a submission is waiting on the release, tell the submitter that their submission must be switched to the new model version, which resets its validation status (Owner's Guide, Section 6.3).
 
-8. **Bring `develop` level with `prod`** so the merge commit exists on both branches:
-
-   ```bash
-   git checkout develop && git pull origin develop
-   git merge origin/prod
-   git push origin develop
-   ```
+Do not merge `prod` back into `develop` after a release. `develop` already holds every released change; the only commit it lacks is the release merge itself.
 
 ## 6. Pull request checklist
 

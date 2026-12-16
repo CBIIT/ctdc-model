@@ -576,25 +576,27 @@ Process, from the `bento-edps` README and #data-modeling:
 4. **Increment the EDP `Version` whenever its values change**, and update references in models to the new version.
 5. Removing a value from an EDP does not yet remove it from MDB; plan removals with the MDB team.
 
-EDPs available in November 2026 (production ones only):
+EDPs available in December 2026 (production ones only):
 
 | Code | Handle | Contents |
 |---|---|---|
 | `CRDC0001` | `uberon_valueset_reference` | UBERON anatomy terms |
 | `CRDC0002` | `obib_terms_valueset` | OBIB specimen types |
 | `CRDC0008` | `crdc_study_names` | Official CRDC study names |
+| `CRDC0010` | `ctep_disease_terms` | CTEP disease terms, plus null values from version 2 |
 
-### 8.4 Before the first EDP reference goes into this repository
+### 8.4 Readiness for EDP references
 
-| Check | Status, November 2026 |
+| Check | Status, December 2026 |
 |---|---|
 | MDB, STS, and the Portal resolve EDP references | **Live** since early September 2026 |
 | `bento-mdf` schema accepts references in `Enum:` | Since 0.13.1 (May 2026) |
 | **ctdc-model's pinned `bento-mdf` submodule** | **March 2025: predates EDP syntax** |
 | **icdc-model-tool's pinned `bento-mdf` submodule** | **March 2022: predates EDP syntax** |
-| References in CTDC or ICDC on `prod`/`master` | None yet |
+| References on CTDC `prod` | In use since 4.7.0: 13 caDSR CDEs and 1 CRDC EDP (`CRDC0010`) as of 4.10.0 |
+| References on ICDC `master` | None yet |
 
-Update the `bento-mdf` submodule, then push a branch with one reference to confirm the CI validator accepts it, before converting properties in bulk. Converting a property from `Type: string` to an `Enum:` reference narrows what it accepts: classify it with the Rulebook and run the coverage check.
+In a repository with no references yet, update the `bento-mdf` submodule, then push a branch with one reference to confirm the CI validator accepts it, before converting properties in bulk. Converting a property from `Type: string` to an `Enum:` reference narrows what it accepts: classify it with the Rulebook and run the coverage check.
 
 ---
 

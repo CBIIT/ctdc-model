@@ -339,14 +339,14 @@ Copy into the description of the `develop` to `prod` pull request.
 
 ## 9. Open findings in this repository
 
-Each is a finding about the repository as of November 2026, not a rule.
+Each is a finding about the repository as of December 2026, not a rule.
 
 | # | Finding | Evidence | Suggested action |
 |---|---|---|---|
-| 0 | **Up to 147 CDE-annotated properties accept free text** | 190 properties carry a caDSR `Code:` in `Term:`; none has an `Enum:` reference. 142 are `Type: string` and 5 are lists of strings. Since EDPs launched in early September 2026, the Portal does not read `Term:` for values (Section 1.1); the MDB team confirmed this in #data-modeling for `assessment_timepoint` | Identify which of those CDEs are enumerated in caDSR, then convert them to `Enum:` references under Section 4.4, starting with properties used by active submissions |
+| 0 | **138 CDE-annotated text properties have no `Enum:` reference** | On `prod` at 4.10.0, 179 properties carry a caDSR `Code:` in `Term:` and no `Enum:`. 132 are `Type: string` and 6 are lists of strings. Another 14 properties now have an `Enum:` reference (13 caDSR CDEs, 1 CRDC EDP). Since EDPs launched in early September 2026, the Portal does not read `Term:` for values (Section 1.1); the MDB team confirmed this in #data-modeling for `assessment_timepoint` | Identify which of those CDEs are enumerated in caDSR, then convert them to `Enum:` references under Section 4.4, starting with properties used by active submissions |
 | 1 | **CI does not run on `develop` to `prod` pull requests, and `test_val.py` cannot run** | `.github/workflows/model-test-and-deploy.yml` triggers on pull requests to `main`, `master`, `develop` and pushes to `main`, `master`; this repository has none of `main`, `master`. `model-desc/test_val.py` imports `MDFValidate` from `bento-mdf/validators/mdf-validate`, which does not exist in the pinned submodule | Add `prod` to both trigger lists, and replace `test_val.py` with the `test_mdf` command. Until then, reviewers validate locally with `test_mdf` (SOP, Section 8) |
 | 2 | **Three versions exist only in the lower tiers** | `1.23.0`, `2.1.1`, and `3.9.1` have release notes and appear in the Dev/QA version lists, but have no tag and never reached Stage or Prod. The `3.9.1` change (`Req: Preferred` to `'No'`) shipped inside `3.10.0` | Annotate those release-notes entries with the version that actually carried their content |
-| 3 | **Four properties carry `Code: 'TBD'`** | `dates_of_conduct`, `consent_group_id`, `immune_assay_record_id`, `cell_based_assay_record_id` | Bind a real CDE or remove the `Term:` entry. Validation is unaffected today (`Term:` is not read for values), so this is a MINOR metadata fix |
+| 3 | **Two released properties carry `Code: 'TBD'`** | `dates_of_conduct` and `consent_group_id`, on `prod` at 4.10.0. Both are already fixed on `develop` | Ships with the next release |
 | 4 | **One property declares no `Req:`** | `specimen_preservation_method` (added in 3.8.0) | Declare it explicitly |
 | 5 | **Suffixed tags exist, by design** | `1.8.0-mdf-fix` (and `_v2`), `1.9.0-mdf-fix`, `1.10.0-mdf-fix`, `1.12.0-mdf-fix`, `1.13.0-mdf-fix`: made in October 2026 at the MDB team's request so MDB could load those versions (`date_of_diagnosis` was listed on a node but its definition was commented out) | Keep them. Safe for the Portal only because their numbers are below the current release (Owner's Guide, Section 2) |
 | 6 | **The MDF schema allows exactly one of `Type:` or `Enum:` per property** | `mdf-schema.yaml` uses `oneOf` | Any `Enum:` removal must restore `Type:` in the same edit, or validation fails |
@@ -396,22 +396,22 @@ Each release is classified under the rules in force when it shipped. EDPs went l
 
 ## Appendix B: Model snapshot
 
-Measured from `prod` at `Version: v4.1.1` (November 2026):
+Measured from `prod` at `Version: v4.10.0` (December 2026):
 
 | Metric | Count |
 |---|---|
 | Nodes | 23 |
 | Relationships (labels) | 7, with 30 ends |
-| Property definitions | 218 |
-| Properties with a literal `Enum:` (validated against the model's list) | 8: `program_name`, `program_short_name`, `ncbi_taxonomy_id`, `ncbi_taxonomy_name`, `primary_diagnosis_disease_group`, `snomed_disease_code`, `specimen_type`, `data_file_type` |
-| Properties with an `Enum:` reference to a CDE or EDP | 0 |
-| Properties with a live numeric caDSR `Code:` in `Term:` and no `Enum:` | 190: 142 `Type: string`, 5 lists of strings, 10 `integer`, 8 `number`, 25 other types |
-| Properties with `Code: 'TBD'` | 4 |
-| Properties with a live `useNullCDE` | 6 |
-| `Req: 'No'` / `'Yes'` / undeclared | 151 / 66 / 1 |
+| Property definitions | 224 |
+| Properties with a literal `Enum:` (validated against the model's list) | 9: `program_name`, `program_short_name`, `ncbi_taxonomy_id`, `ncbi_taxonomy_name`, `primary_diagnosis_disease_group`, `snomed_disease_code`, `specimen_type`, `reference_genome_assembly`, `data_file_type` |
+| Properties with an `Enum:` reference to a CDE or EDP | 14: 13 caDSR CDEs, 1 CRDC EDP |
+| Properties with a live numeric caDSR `Code:` in `Term:` and no `Enum:` | 179: 132 `Type: string`, 6 lists of strings, 10 `integer`, 8 `number`, 23 other types |
+| Properties with `Code: 'TBD'` | 2 |
+| Properties with a live `useNullCDE` | 20 |
+| `Req: 'No'` / `'Yes'` / undeclared | 157 / 66 / 1 |
 | Relationship ends covered by a `Mul:` | 30 of 30 (27 from relationship-level `Mul:`, 3 from end-level) |
 
-The practical consequence: **only 8 CTDC properties validate against a value list today.** The 147 text and list properties annotated with a CDE accept any value, which is finding 0. Converting the enumerated ones to `Enum:` references is the main versioning work ahead, governed by Section 4.4.
+The practical consequence: **23 CTDC properties declare a value list in the model (9 literal, 14 by reference).** Another 138 text and list properties name a CDE in `Term:` only, which is finding 0. Converting the enumerated ones to `Enum:` references is the main versioning work ahead, governed by Section 4.4.
 
 ---
 
