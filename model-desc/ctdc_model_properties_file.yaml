@@ -1480,14 +1480,6 @@ PropDefinitions:
     Req: 'No'
   ctep_disease_term:
     Desc: Diagnosis Disease NCI CTEP Simplified Disease Classification Terminology Name
-    #Term:
-    #  - Origin: caDSR
-    #    Code: '16464896'
-    #    Value: Diagnosis Disease
-    #    Version: '2'
-    #    Tags:
-    #      Provenance: CMB
-    #      Added: 05-28-24
     Src: Data Submitter
     Enum:
       - Origin: CRDC
@@ -2777,22 +2769,6 @@ PropDefinitions:
       - Technical Problem 
       - Temporarily Unavailable
       - Unknown
-    #Enum: #Acceptable values taken straight from the CMB Catalog Site
-    #  - Bone Marrow Aspirate
-    #  - Cell Block
-    #  - EDTA Blood
-    #  - FFPE Block
-    #  - Formalin Bone Marrow Biopsy
-    #  - Formalin Fixed Tissue
-    #  - FORMALIN FIXED TISSUE
-    #  - Snap Frozen Tissue
-    #  - Stained Bone Marrow Aspirate Slide
-    #  - Streck Blood
-    #  - Streck Blood to VARI
-    #  - Unstained Bone Marrow Aspirate Slide
-    #  - Unstained Slide
-    #  - Fresh Tissue in Media to PDMR
-    #  - Streck Blood to PDMR
     Req: 'No'
   specimen_category:
     Desc: The biospecimen grouping that describes the kind of material that forms
@@ -2806,26 +2782,11 @@ PropDefinitions:
           Provenance: CMB
         useNullCDE: Yes
     Src: Data Submitter
-    Type: string
-    #Enum:
-    #  - BLOOD
-    #  - Blood
-    #  - BONE MARROW
-    #  - Bone Marrow
-    #  - BUCCAL CELL SAMPLE
-    #  - CEREBROSPINAL FLUID
-    #  - FORMALIN FIXED PARAFFIN EMBEDDED TISSUE
-    #  - Formalin Fixed Paraffin Embedded Tissue
-    #  - FORMALIN FIXED TISSUE
-    #  - Formalin Fixed Tissue
-    #  - FRESH TISSUE
-    #  - Fresh Tissue
-    #  - FROZEN TISSUE
-    #  - Frozen Tissue
-    #  - OTHER BODILY FLUIDs
-    #  - SALIVA
-    #  - STOOL
-    #  - URINE  
+    Enum:
+      - Origin: caDSR
+        Code: '12445832'
+        Value: Specimen Material Biospecimen Category
+        Version: '1'
     Req: 'Yes'
   specimen_preservation_method:
     Desc: The kind of substance holding another substance in solution or suspension to maintain a specimen in a viable state.
