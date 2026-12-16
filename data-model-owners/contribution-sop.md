@@ -191,11 +191,14 @@ Do not merge `prod` back into `develop` after a release. `develop` already holds
 Run the MDF validator from the repository root:
 
 ```bash
-git submodule update --init bento-mdf
-pip install bento-mdf
-test_mdf --schema bento-mdf/schema/mdf-schema.yaml \
+python3 -m venv ../mdf-env
+../mdf-env/bin/pip install bento-mdf
+git clone --depth 1 https://github.com/CBIIT/bento-mdf.git ../bento-mdf   # first time; afterward: git -C ../bento-mdf pull
+../mdf-env/bin/test_mdf --schema ../bento-mdf/schema/mdf-schema.yaml \
   model-desc/ctdc_model_file.yaml model-desc/ctdc_model_properties_file.yaml
 ```
+
+Use the schema from a current `bento-mdf` clone, not from this repository's `bento-mdf` submodule. The submodule is pinned to a version that predates `Enum:` references and reports an error on every one of them.
 
 Do not rely on `model-desc/test_val.py`: it imports a validator path (`bento-mdf/validators/mdf-validate`) that no longer exists in `bento-mdf`, so it cannot run.
 
