@@ -168,6 +168,7 @@ Do not merge `prod` back into `develop` after a release. `develop` already holds
 - [ ] No new files under `model-desc/` or `model-navigator-resources/` other than model and Navigator files
 - [ ] No `Code: 'TBD'`
 - [ ] Properties meant to use a CDE's values reference it in `Enum:`, not only in `Term:` ([MDF Property Playbook](./mdf-property-playbook.md), Section 6.2)
+- [ ] No property has a `Term:` CDE with its own value list that differs from its `Enum:` (Playbook Section 6.2, "Competing value sources")
 - [ ] Version impact stated using the Rulebook, with required query evidence
 - [ ] Validation passing (CI on PRs into `develop`; local run on PRs into `prod`)
 - [ ] No secrets or credentials committed

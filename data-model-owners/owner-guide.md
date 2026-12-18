@@ -102,7 +102,7 @@ Permissible values travel a **second path**, separate from the hourly model sync
 
 ### 6.1 Which list validates a property
 
-During validation the Portal asks MDB, through STS (`https://sts.cancer.gov/v2/terms/model-pvs/<MODEL>/<property>`), for each property's permissible values by **model, version, and property**. Since EDPs went live in early September 2026, MDB answers from `Type:` and `Enum:` only:
+During validation the Portal asks MDB, through STS (`https://sts.cancer.gov/v2/terms/model-pvs/<MODEL>/<property>`), for each property's permissible values by **model, version, and property**. Since EDPs went live in early September 2026, `Type:` and `Enum:` decide whether a property has a list:
 
 | Property in your YAML | What validates submissions |
 |---|---|
@@ -111,7 +111,9 @@ During validation the Portal asks MDB, through STS (`https://sts.cancer.gov/v2/t
 | `useNullCDE: Yes` in the property's caDSR `Term:` entry | Adds the standard null values to either of the above |
 | `Type: string`, `integer`, `number`, or a pattern | **No list.** Any value of that type |
 
-**`Term:` is not examined.** A `Term:` records what the property means; it does not supply values, even when it names an enumerated CDE. Before September 2026 the Portal did pull values from `Term:`, and models written in that era (including CTDC's) still have many properties with a CDE in `Term:` and `Type: string`. Those properties now accept free text. To enforce a CDE's values, reference it in `Enum:` as well. The [MDF Property Playbook](./mdf-property-playbook.md) (Sections 6 to 8) has the syntax, and the [Versioning Rulebook](./versioning-rulebook.md) has the classification rules.
+**A `Term:` alone does not create a list.** A `Term:` records what the property means. Before September 2026 the Portal did pull values from `Term:`, and models written in that era (including CTDC's) still have many properties with a CDE in `Term:` and `Type: string`. Those properties now accept free text. To enforce a CDE's values, reference it in `Enum:` as well.
+
+**But a `Term:` can override an `Enum:`.** When a property has an `Enum:` and its caDSR `Term:` CDE has its own permissible values, STS serves the `Term:` CDE's list and ignores the `Enum:` (confirmed by the MDB team, December 2026). So a property's `Term:` must name the same CDE as its `Enum:`, a CDE with no value list, or be removed. The [MDF Property Playbook](./mdf-property-playbook.md) (Sections 6 to 8) has the syntax, and the [Versioning Rulebook](./versioning-rulebook.md) has the classification rules.
 
 The Portal ignores `Tags`, and validates only against the official value strings. NCIt synonyms appear in error messages as suggestions but never pass validation.
 
