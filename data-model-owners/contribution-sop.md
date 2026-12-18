@@ -113,6 +113,17 @@ Feature branches never carry their own version bumps.
 
 ## 5. Releasing
 
+```mermaid
+flowchart TD
+    A["Feature branch CTDC-####"] -->|"pull request"| B["develop"]
+    B -->|"hourly sync"| C["Check in Dev and QA"]
+    C -->|"release pull request"| D["prod"]
+    D -->|"push the tag"| E["Release tag, for example 4.2.0"]
+    E -->|"hourly sync"| F["Check in Stage and Prod"]
+```
+
+**The tag is the release.** Stage and Prod do not change when `develop` merges into `prod`, so validate them after tagging, not before.
+
 1. **Decide the version number.** Diff `develop` against the last release tag and classify the net change with the [Versioning Rulebook](./versioning-rulebook.md):
 
    ```bash
@@ -147,13 +158,7 @@ Feature branches never carry their own version bumps.
 
 7. **Verify Stage and Prod** (Owner's Guide, Section 9). The model reaches the Navigator within the hour; its permissible values arrive only after MDB loads the tag (a daily job) and promotes it (nightly), so a tag pushed late in the day may not have values until the next morning. Do not announce the release until `cache/content.json` on both the `stage` and `prod` branches of `CBIIT/crdc-datahub-models` shows the new version **and** STS returns values for the changed properties. If a submission is waiting on the release, tell the submitter that their submission must be switched to the new model version, which resets its validation status (Owner's Guide, Section 6.3).
 
-8. **Bring `develop` level with `prod`** so the merge commit exists on both branches:
-
-   ```bash
-   git checkout develop && git pull origin develop
-   git merge origin/prod
-   git push origin develop
-   ```
+Do not merge `prod` back into `develop` after a release. `develop` already holds every released change; the only commit it lacks is the release merge itself.
 
 ## 6. Pull request checklist
 
@@ -163,6 +168,7 @@ Feature branches never carry their own version bumps.
 - [ ] No new files under `model-desc/` or `model-navigator-resources/` other than model and Navigator files
 - [ ] No `Code: 'TBD'`
 - [ ] Properties meant to use a CDE's values reference it in `Enum:`, not only in `Term:` ([MDF Property Playbook](./mdf-property-playbook.md), Section 6.2)
+- [ ] No property has a `Term:` CDE with its own value list that differs from its `Enum:` (Playbook Section 6.2, "Competing value sources")
 - [ ] Version impact stated using the Rulebook, with required query evidence
 - [ ] Validation passing (CI on PRs into `develop`; local run on PRs into `prod`)
 - [ ] No secrets or credentials committed
@@ -186,11 +192,14 @@ Feature branches never carry their own version bumps.
 Run the MDF validator from the repository root:
 
 ```bash
-git submodule update --init bento-mdf
-pip install bento-mdf
-test_mdf --schema bento-mdf/schema/mdf-schema.yaml \
+python3 -m venv ../mdf-env
+../mdf-env/bin/pip install bento-mdf
+git clone --depth 1 https://github.com/CBIIT/bento-mdf.git ../bento-mdf   # first time; afterward: git -C ../bento-mdf pull
+../mdf-env/bin/test_mdf --schema ../bento-mdf/schema/mdf-schema.yaml \
   model-desc/ctdc_model_file.yaml model-desc/ctdc_model_properties_file.yaml
 ```
+
+Use the schema from a current `bento-mdf` clone, not from this repository's `bento-mdf` submodule. The submodule is pinned to a version that predates `Enum:` references and reports an error on every one of them.
 
 Do not rely on `model-desc/test_val.py`: it imports a validator path (`bento-mdf/validators/mdf-validate`) that no longer exists in `bento-mdf`, so it cannot run.
 
