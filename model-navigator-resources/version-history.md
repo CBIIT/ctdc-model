@@ -2,12 +2,19 @@
 
 # Data Model version 5.0.0
 * **Breaking change**: Every participant must now be linked to a consent group. `participant.tsv` must include `consent_group.consent_group_id` on every row, pointing to a consent group in the same submission or one already loaded for the study. A study's first submission must therefore include `consent_group.tsv`.
-* **Breaking change**: The following 56 properties now validate against the permissible values of their caDSR CDE instead of accepting free text. `ecog_ps`, `karnofsky`, and `meddra_disease_code` previously accepted any integer.
+* **Breaking change**: `meddra_disease_code` now accepts text validated against caDSR CDE 4723846 v1 instead of any integer. Every code already in CTDC is in the list; what changes is the data type.
+* **Breaking change**: The following properties now validate against the permissible values of their caDSR CDE instead of accepting free text, and some values already in CTDC do not match. Resubmitted data must use the CDE's values.
+  * `diagnosis.snomed_disease_term` (CDE 16459567 v1): 4 values are not in the list, for example `Non-Small Cell Lung Carcinoma`.
+  * `therapy.therapy_dose_units` (CDE 2321160 v4): 8 cell and PFU dose units are not in the list, for example `10^6 Cells`.
+  * `file.data_file_format` (CDE 11416926 v2), `demographic.ethnicity` (CDE 2192217 v2), and `demographic.highest_level_of_education` (CDE 2681552 v1): values differ from the list only in capitalization, for example `zip` and `Not Reported`.
+  * `image_collection.image_type_included` (CDE 12137353 v2): some list items carry extra spaces, for example ` MR `.
+* **Breaking change**: `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2, as intended in 4.10.0. In 4.10.0 the caDSR CDE in its `Term:` (16464896, 20 values) took precedence over the EDP; that `Term:` is removed.
+* The following 50 properties now validate against the permissible values of their caDSR CDE instead of accepting free text. Every value already in CTDC is in the new list, or the property holds no data yet. `ecog_ps` and `karnofsky` previously accepted any integer.
   * `cohort`: `cohort_dose_uom`
-  * `demographic`: `ecog_ps`, `ethnicity`, `highest_level_of_education`, `karnofsky`, `sex`
-  * `diagnosis`: `diagnosis_classification_system`, `disease_staging_system`, `m_category`, `meddra_disease_code`, `n_category`, `snomed_disease_term`, `stage_of_disease`, `t_category`, `tumor_figo_stage`, `tumor_grade`, `tumor_r_iss_stage`
+  * `demographic`: `ecog_ps`, `karnofsky`, `sex`
+  * `diagnosis`: `diagnosis_classification_system`, `disease_staging_system`, `m_category`, `n_category`, `stage_of_disease`, `t_category`, `tumor_figo_stage`, `tumor_grade`, `tumor_r_iss_stage`
   * `exposure`: `carcinogen_exposure`, `environmental_exposure_type`
-  * `file`: `data_file_checksum_type`, `data_file_compression_status`, `data_file_format`
+  * `file`: `data_file_checksum_type`, `data_file_compression_status`
   * `next_generation_sequencing_assay`: `tabula_sapiens_reference`
   * `participant`: `biomarker_results_available`, `histology_images_available`, `radiology_images_available`, `radiology_report_available`
   * `participant_status`: `off_study`, `off_study_reason`, `primary_cause_of_death`, `survival_status`
@@ -15,11 +22,10 @@
   * `specimen`: `assessment_timepoint`, `pbmc_recovery`, `quality_of_specimen`, `specimen_category`, `specimen_preservation_method`, `tissue_category`
   * `study`: `study_biobank`, `study_type`
   * `surgery`: `surgical_procedure_therapeutic`
-  * `therapy`: `best_response_to_therapy`, `current_response_to_therapy`, `dose_changes_delays`, `off_treatment`, `off_treatment_reason`, `planned_dose_units`, `therapy_category`, `therapy_dose_units`, `therapy_frequency`, `therapy_type`
-* **Breaking change**: Each value in the list properties `race`, `study_age_group`, `grant_or_affiliated_network`, `image_type_included`, and `collection_access` now validates against the permissible values of the property's caDSR CDE instead of accepting free text.
-* **Breaking change**: `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2, as intended in 4.10.0. In 4.10.0 the caDSR CDE in its `Term:` (16464896, 20 values) took precedence over the EDP; that `Term:` is removed.
-* **Breaking change**: `assay_category` now validates against caDSR CDE 17137242 v1 (Assay Type Category) instead of accepting free text, and accepts the standard caDSR null values (no assay data has been submitted to CTDC).
-* **Breaking change**: `assay_type` now validates against caDSR CDE 17900142 v1 (Assay Type), which replaces CDE 7789196 v2, and accepts the standard caDSR null values. Commercial product names are no longer assay types; they go in `assay_name`.
+  * `therapy`: `best_response_to_therapy`, `current_response_to_therapy`, `dose_changes_delays`, `off_treatment`, `off_treatment_reason`, `planned_dose_units`, `therapy_category`, `therapy_frequency`, `therapy_type`
+* Each value in the list properties `race`, `study_age_group`, `grant_or_affiliated_network`, and `collection_access` now validates against the permissible values of the property's caDSR CDE instead of accepting free text. Every value already in CTDC is in the new list, or the property holds no data yet.
+* `assay_category` now validates against caDSR CDE 17137242 v1 (Assay Type Category) instead of accepting free text, and accepts the standard caDSR null values. No assay data has been submitted to CTDC.
+* `assay_type` now validates against caDSR CDE 17900142 v1 (Assay Type), which replaces CDE 7789196 v2, and accepts the standard caDSR null values. Commercial product names are no longer assay types; they go in `assay_name`. No assay data has been submitted to CTDC.
 * Adds the optional property `assay_name` to the `assay` node, validated against caDSR CDE 17910869 v1 (Assay Name), for the commercial assay product, kit, or platform used.
 * Adds `Not Specified` as a permissible value for `specimen_type`.
 * Identifier properties: standardizes the descriptions of record identifiers, and links `assay_record_id`, `cohort_record_id`, `immune_assay_record_id`, `sequencing_assay_record_id`, `tissue_imaging_assay_record_id`, and `consent_group_id` to caDSR CDE 14822135 (Data Record Link Unique Identifier). Accepted values are unchanged.
