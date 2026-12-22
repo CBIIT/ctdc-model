@@ -1,5 +1,31 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
+# Data Model version 5.0.0
+* **Breaking change**: Every participant must now be linked to a consent group. `participant.tsv` must include `consent_group.consent_group_id` on every row, pointing to a consent group in the same submission or one already loaded for the study. A study's first submission must therefore include `consent_group.tsv`.
+* **Breaking change**: The following 56 properties now validate against the permissible values of their caDSR CDE instead of accepting free text. `ecog_ps`, `karnofsky`, and `meddra_disease_code` previously accepted any integer.
+  * `cohort`: `cohort_dose_uom`
+  * `demographic`: `ecog_ps`, `ethnicity`, `highest_level_of_education`, `karnofsky`, `sex`
+  * `diagnosis`: `diagnosis_classification_system`, `disease_staging_system`, `m_category`, `meddra_disease_code`, `n_category`, `snomed_disease_term`, `stage_of_disease`, `t_category`, `tumor_figo_stage`, `tumor_grade`, `tumor_r_iss_stage`
+  * `exposure`: `carcinogen_exposure`, `environmental_exposure_type`
+  * `file`: `data_file_checksum_type`, `data_file_compression_status`, `data_file_format`
+  * `next_generation_sequencing_assay`: `tabula_sapiens_reference`
+  * `participant`: `biomarker_results_available`, `histology_images_available`, `radiology_images_available`, `radiology_report_available`
+  * `participant_status`: `off_study`, `off_study_reason`, `primary_cause_of_death`, `survival_status`
+  * `radiotherapy`: `best_response_to_radiotherapy`, `radiation_administered_units`, `radiation_extent`, `response_system_property`, `total_radiation_administered_units`, `total_radiation_dose_units`
+  * `specimen`: `assessment_timepoint`, `pbmc_recovery`, `quality_of_specimen`, `specimen_category`, `specimen_preservation_method`, `tissue_category`
+  * `study`: `study_biobank`, `study_type`
+  * `surgery`: `surgical_procedure_therapeutic`
+  * `therapy`: `best_response_to_therapy`, `current_response_to_therapy`, `dose_changes_delays`, `off_treatment`, `off_treatment_reason`, `planned_dose_units`, `therapy_category`, `therapy_dose_units`, `therapy_frequency`, `therapy_type`
+* **Breaking change**: Each value in the list properties `race`, `study_age_group`, `grant_or_affiliated_network`, `image_type_included`, and `collection_access` now validates against the permissible values of the property's caDSR CDE instead of accepting free text.
+* **Breaking change**: `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2, as intended in 4.10.0. In 4.10.0 the caDSR CDE in its `Term:` (16464896, 20 values) took precedence over the EDP; that `Term:` is removed.
+* **Breaking change**: `assay_category` now validates against caDSR CDE 17137242 v1 (Assay Type Category) instead of accepting free text, and accepts the standard caDSR null values (no assay data has been submitted to CTDC).
+* **Breaking change**: `assay_type` now validates against caDSR CDE 17900142 v1 (Assay Type), which replaces CDE 7789196 v2, and accepts the standard caDSR null values. Commercial product names are no longer assay types; they go in `assay_name`.
+* Adds the optional property `assay_name` to the `assay` node, validated against caDSR CDE 17910869 v1 (Assay Name), for the commercial assay product, kit, or platform used.
+* Adds `Not Specified` as a permissible value for `specimen_type`.
+* Identifier properties: standardizes the descriptions of record identifiers, and links `assay_record_id`, `cohort_record_id`, `immune_assay_record_id`, `sequencing_assay_record_id`, `tissue_imaging_assay_record_id`, and `consent_group_id` to caDSR CDE 14822135 (Data Record Link Unique Identifier). Accepted values are unchanged.
+* Removes placeholder CDE entries from `dates_of_conduct` and `crdc_id`. Accepted values are unchanged.
+* Updates CDE names in `Term:` entries to match their current caDSR names, and corrects the `tissue_category` description. Accepted values are unchanged.
+
 # Data Model version 4.10.0
 * `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2 (CTEP SDC v10 disease terms plus standard null values) instead of accepting free text. Values already loaded for CMB are being remapped to these terms before the next data load.
 * Includes the 4.9.0 changes below, which were not released separately.
