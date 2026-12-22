@@ -388,6 +388,7 @@ Nodes:
       - assay_record_id 
       - assay_category 
       - assay_type
+      - assay_name
       - qc_status
       - crdc_id
   next_generation_sequencing_assay:

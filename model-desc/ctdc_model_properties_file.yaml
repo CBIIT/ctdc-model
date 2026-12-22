@@ -3142,19 +3142,38 @@ PropDefinitions:
     Desc: The type of assay method or technology utilized to determine the amount of a particular constituent in a sample or the biological properties or activity of the sample.
     Term:
       - Origin: caDSR
-        Code: '7789196'
+        Code: '17900142'
         Value: Assay Type
-        Version: '2'
+        Version: '1'
         Tags:
           Provenance: CIMAC-CIDC
           Added: 01-20-26
+        useNullCDE: Yes
     Src: Data Submitter
     Enum:
       - Origin: caDSR
-        Code: '7789196'
+        Code: '17900142'
         Value: Assay Type
-        Version: '2'
+        Version: '1'
     Req: 'Yes'
+  assay_name:
+    Desc: The name of the commercial assay product, kit, or platform used to perform the assay.
+    Term:
+      - Origin: caDSR
+        Code: '17910869'
+        Value: Assay Name
+        Version: '1'
+        Tags:
+          Provenance: CTDC
+          Added: 12-18-26
+        useNullCDE: Yes
+    Src: Data Submitter
+    Enum:
+      - Origin: caDSR
+        Code: '17910869'
+        Value: Assay Name
+        Version: '1'
+    Req: 'No'
   qc_status: 
     Desc: Overall quality control flag based on predefined thresholds. 
     Term:
