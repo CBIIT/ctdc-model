@@ -49,6 +49,7 @@ A property defined in the properties file but missing from a node's `Props:` lis
    |---|---|
    | `Internal Data Modeling:` | Changes to the model files or Navigator resources under `model-desc/` or `model-navigator-resources/` |
    | `Data Model Tooling:` | Changes under `data-model-owners/` only, such as the owner tools and these owner documents, with no model change and no version bump |
+   | `Data Model Release:` | Releasing a version: the release notes, the `develop` to `prod` pull request, the tag, and verification (Section 5). One ticket per release, for example `Data Model Release: 5.0.0` |
 
    Example: `Data Model Tooling: Count NullCDE values as allowed in the coverage check`. The PR title then puts the ticket number in front: `CTDC-####: Data Model Tooling: <brief description>`.
 
@@ -123,6 +124,8 @@ flowchart TD
 ```
 
 **The tag is the release.** Stage and Prod do not change when `develop` merges into `prod`, so validate them after tagging, not before.
+
+**Track each release on its own ticket.** Create a General Task titled `Data Model Release: <version>` under the CTDC Internal Data Modeling epic, and add a Relates link to every ticket the release ships. Name the release-notes pull request (step 2) and the release pull request (step 3) after that ticket, for example `CTDC-####: Data Model Release: Finalize 5.0.0 release notes`.
 
 1. **Decide the version number.** Diff `develop` against the last release tag and classify the net change with the [Versioning Rulebook](./versioning-rulebook.md):
 

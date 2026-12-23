@@ -19,10 +19,10 @@
 | Rename a property, node, or relationship | **MAJOR** | A rename is a remove plus an add |
 | Loosen `Req` (`'Yes'` to `'No'` or `Preferred`) | **MINOR** | Loosening a constraint |
 | Tighten `Req` (`'No'` or `Preferred` to `'Yes'`) | **MAJOR** | Tightening a constraint |
-| Change `Type`: any change, including `string` to a list, adding or changing `units`, or "fixing" it | **MAJOR** | Values cast, store, and query differently |
+| Change `Type`: any change, including `string` to a list, adding or changing `units`, or "fixing" it | **MAJOR**, or **MINOR** with escape hatch 1 or 3 | Values cast, store, and query differently |
 | `Enum:` value added | **MINOR** | Vocabulary expands; old values still valid |
 | `Enum:` value removed, commented out, or respelled | **MAJOR** | Previously valid data now fails validation |
-| `Type:` replaced by an `Enum:` (literal or reference) | **MAJOR**, or **MINOR** with the coverage check | Narrows from free text to a list; see Section 4.4 |
+| `Type:` replaced by an `Enum:` (literal or reference) | **MAJOR**, or **MINOR** with the coverage check or escape hatch 3 | Narrows from free text to a list; see Section 4.4 |
 | `Enum:` replaced by `Type: string` | **MINOR** | Relaxes to free text |
 | `Enum:` reference swapped, or moved to a later caDSR CDE version | **MAJOR**, or **MINOR** with the coverage check | A different value set, or one that may have lost values |
 | Add `useNullCDE: Yes` to a property with a value list | **MINOR** | Adds null values |
@@ -147,7 +147,7 @@ Three procedural rules:
 | `Req` loosened (`'Yes'` to `Preferred` or `'No'`) | MINOR | |
 | `Req` between `Preferred` and `'No'` | MINOR | Neither fails validation, but submitter guidance changes |
 | `Req` tightened (`'No'` or `Preferred` to `'Yes'`) | MAJOR | |
-| `Type` changed: **any** change | **MAJOR** | Includes `string` to `number` or `integer`, `number` to `integer`, `string` to a list (`value_type: list`), and adding, removing, or changing `units`. "The values were always numeric" and "a single value is still a valid list" are not exemptions: the loader, the GraphQL schema, and the application all change behavior |
+| `Type` changed: **any** change | **MAJOR** | Includes `string` to `number` or `integer`, `number` to `integer`, `string` to a list (`value_type: list`), and adding, removing, or changing `units`. "The values were always numeric" and "a single value is still a valid list" are not exemptions: the loader, the GraphQL schema, and the application all change behavior. Escape hatch 1 applies if the property holds no data, and escape hatch 3 if all its data is in closed studies (Section 6) |
 | Change `Src` (for example `Data Submitter` to `Data Hub`) | MINOR | Changes who populates the field |
 | Fix a `Desc` typo, clarify wording, add an example | PATCH | Unless the new description changes what the property means; then it is a semantic redefinition: MAJOR |
 | Add a definition no node references | PATCH | Inert until wired into `Props:`, but flag it in review: usually an oversight |
@@ -204,7 +204,7 @@ MATCH (n:<node>) WHERE n.<property> IS NOT NULL
 RETURN DISTINCT n.<property> AS value, count(*) AS records ORDER BY value
 ```
 
-**With the result in the PR showing full coverage, MINOR. Without it, or with gaps, MAJOR.** Re-run it at release time if data landed in between. Include any null values previously supplied by `useNullCDE`.
+**With the result in the PR showing full coverage, MINOR. Without it, or with gaps, MAJOR**, unless every gap is in a closed study (escape hatch 3, Section 6). Re-run it at release time if data landed in between. Include any null values previously supplied by `useNullCDE`.
 
 **Automated check:** [`tools/ctdc_enum_coverage.py`](./tools/README.md) runs this check for every converted property at once. It reads the values in the data through the CTDC GraphQL API and the new lists from STS, writes this Cypher for properties the API does not expose, classifies every change since the last release tag against this Rulebook, and recommends the version. Paste its `coverage.md` in the PR as the evidence.
 
@@ -279,12 +279,17 @@ No effect on validation. Check whether the Navigator or application renders valu
 4. **Apply the bump**, resetting lower digits.
 5. **Write the release notes from the same table**, so notes and number cannot disagree. Every MAJOR-class item gets a `**Breaking change**: <what stops validating>` line. Every disabled CDE gets a line naming the property and stating that its accepted values are now the model's list.
 
-### The two escape hatches
+### The three escape hatches
 
-Both replace a guess with a query, and both require the result in the PR.
+Each replaces a guess with evidence, and each requires that evidence in the PR.
 
 1. **No submitted data.** Any MAJOR in Section 4 or 5 drops to MINOR if the property holds nothing: `MATCH (n) WHERE n.<property> IS NOT NULL RETURN count(*)` returns 0.
 2. **Coverage on a change of value source** (Section 4.4): the new list contains every value in the data.
+3. **Data only in closed studies.** A change that narrows accepted values (Sections 4.4 and 5) or changes a `Type` drops to MINOR if every study holding data for the property is closed: fully loaded, and never to be submitted or revalidated again. A breaking change matters when someone must resubmit data that used to pass; a closed study never will, so its loaded values stay as they are and break no one.
+   * **Evidence in the PR:** the studies that hold data for the property (from `coverage.csv`, or the Cypher count grouped by study), and the data owner's confirmation that each is closed.
+   * **For a `Type` change, also confirm** that the backend and the portal do not depend on the stored type, since records loaded later are stored with the new type alongside the old.
+   * **Does not apply** to removals, renames, `Req` tightening, a new required property or relationship end, or a tightened multiplicity. Those change what every future submission must contain, whatever data is already loaded.
+   * **Release notes** still name the property and its new value source, as for the residual case in Section 4.4.
 
 ### When there is genuine disagreement
 
@@ -324,7 +329,7 @@ Copy into the description of the `develop` to `prod` pull request.
 - [ ] Any `Enum:` to `Type: string` change: release note says the field is now unvalidated
 - [ ] Any `useNullCDE` removed from a property with a value list: MAJOR, or escape hatch 1
 - [ ] Any `Term:` change that redefines a property (concept, unit, scale): MAJOR
-- [ ] Escape hatches, if claimed, backed by query results in the PR
+- [ ] Escape hatches, if claimed, backed by query results in the PR; escape hatch 3 also names each study holding data and confirms it is closed
 
 **Files**
 - [ ] `model-desc/ctdc_model_file.yaml` `Version:` holds the release number
