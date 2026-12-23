@@ -55,6 +55,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import os
 import sys
 from collections import defaultdict
@@ -380,6 +381,14 @@ def _terms(pdef):
     return sorted((str(t.get("Code")), str(t.get("Version"))) for t in pdef.get("Term") or [] if isinstance(t, dict))
 
 
+def _ref_matches_term(vsrc: str, pdef: dict) -> bool:
+    """True when an Enum reference ("ref caDSR:<code> v<version>") names the same CDE and
+    version as a Term entry of the old definition. The Portal already validated against
+    that Term CDE's list (Rulebook 1.1), so the conversion changes no accepted values."""
+    m = re.match(r"ref caDSR:(\S+) v(\S+)", vsrc)
+    return bool(m) and (m.group(1), m.group(2)) in _terms(pdef)
+
+
 def _req(pdef):
     v = pdef.get("Req")
     return {True: "Yes", False: "No"}.get(v, str(v) if v is not None else "No")
@@ -428,6 +437,8 @@ def classify_props(old: dict, new: dict, new_node_props: set | None = None) -> l
             b_list = vb.startswith(("ref", "literal"))
             if a_typed and b_list:
                 add(p, "MAJOR", f"Type change {va} to {vb} (4.2: every Type change)", "no_data")
+            elif a_free and b_list and _ref_matches_term(vb, a):
+                add(p, "MINOR", f"Enum names the Term CDE: {va} to {vb}; accepted values unchanged (1.1, 4.4)")
             elif a_free and b_list:
                 add(p, "MAJOR", f"Free text to value list: {va} to {vb} (4.4)", "coverage")
             elif va.startswith(("ref", "literal")) and vb.startswith("Type: string"):
