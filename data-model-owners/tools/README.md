@@ -19,6 +19,8 @@ It answers two questions per property:
 
 It then classifies every change between the last release tag and the branch against the Rulebook, applies the escape hatches the evidence supports, and recommends the next version.
 
+A `Type: string` property converted to an `Enum:` that names the same caDSR CDE and version as its `Term:` is classed MINOR with no check needed: the Portal already validated it against that CDE (Rulebook Section 1.1), so no accepted value changes. From `Type: integer` or `number`, the `Type` change is still classed MAJOR, subject to escape hatch 1.
+
 ### Where the data comes from
 
 | Input | Source | Notes |
