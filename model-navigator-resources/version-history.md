@@ -21,67 +21,93 @@
 * **CDE names**: Updates CDE names in `Term:` entries to match their current caDSR names, and corrects the `tissue_category` description. Accepted values are unchanged.
 
 # Data Model version 4.10.0
-* `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2 (CTEP SDC v10 disease terms plus standard null values) instead of accepting free text. Values already loaded for CMB are being remapped to these terms before the next data load.
-* Includes the 4.9.0 changes below, which were not released separately.
+
+Includes the 4.9.0 changes below, which were not released separately.
+
+### 🛠️ Improvements
+* **CTEP disease term**: `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2 (CTEP SDC v10 disease terms plus standard null values) instead of accepting free text. Values already loaded for CMB are being remapped to these terms before the next data load.
 
 # Data Model version 4.9.0
-* Renames the `cell_based_assay` node to `tissue_imaging_assay`, so that it records assays in the Tissue Imaging assay category (no assay data has been submitted to CTDC):
+
+### 🛠️ Improvements
+* **Tissue imaging assay node**: Renames the `cell_based_assay` node to `tissue_imaging_assay`, so that it records assays in the Tissue Imaging assay category (no assay data has been submitted to CTDC):
   * `cell_based_assay_record_id` to `tissue_imaging_assay_record_id`
   * `antibody_used_for_cell_based_assay` to `antibodies_used_for_tissue_imaging_assay`, which now accepts a list of antibody names (CDE 16964035 v1), since one stained tissue section uses several antibodies
-* Updates the descriptions of `fluor_wavelength`, `roi_id`, and `positive_cell_detection` to refer to the tissue imaging assay. Their CDEs and accepted values are unchanged.
+
+### 📝 Corrections
+* **Tissue imaging descriptions**: Updates the descriptions of `fluor_wavelength`, `roi_id`, and `positive_cell_detection` to refer to the tissue imaging assay. Their CDEs and accepted values are unchanged.
 
 # Data Model version 4.8.0
-* Aligns the sequencing properties on the `next_generation_sequencing_assay` node with the property names and caDSR CDEs used for sequencing data in the General Commons model.
-* Renames five properties (no assay data has been submitted to CTDC):
-  * `sequencing_platform` to `platform`, which now validates against CDE 6347771 v1
-  * `paired_end_sequencing` to `library_layout`, which now validates against CDE 11527735 v2 (read layout values, replacing Yes/No)
-  * `sequencing_read_length` to `read_length` (CDE 6380354 v1, integer)
-  * `sequencing_depth` to `coverage`, now annotated with CDE 11556322 v2 (integer)
-  * `total_reads` to `number_of_reads`, now annotated with CDE 11529035 v1 (integer)
-* Adds six optional properties:
+
+Aligns the sequencing properties on the `next_generation_sequencing_assay` node with the property names and caDSR CDEs used for sequencing data in the General Commons model.
+
+### ✨ New Properties and Nodes
+* **Sequencing library properties**: Adds six optional properties:
   * `instrument_model`: validates against CDE 6352164 v2
   * `library_strategy`: validates against CDE 6273393 v2
   * `library_selection`: validates against CDE 6347743 v2
   * `library_source_material`: validates against CDE 15235975 v1
   * `library_source_molecule`: validates against CDE 15235981 v1
   * `reference_genome_assembly`: annotated with CDE 11529031 v2; accepts GRCh37, GRCh37-lite, GRCh38, or Not specified in data
-* Adds the standard caDSR null values (`useNullCDE`) to the eight properties above that have a value list.
+
+### 🛠️ Improvements
+* **Sequencing property names**: Renames five properties (no assay data has been submitted to CTDC):
+  * `sequencing_platform` to `platform`, which now validates against CDE 6347771 v1
+  * `paired_end_sequencing` to `library_layout`, which now validates against CDE 11527735 v2 (read layout values, replacing Yes/No)
+  * `sequencing_read_length` to `read_length` (CDE 6380354 v1, integer)
+  * `sequencing_depth` to `coverage`, now annotated with CDE 11556322 v2 (integer)
+  * `total_reads` to `number_of_reads`, now annotated with CDE 11529035 v1 (integer)
+* **Null values**: Adds the standard caDSR null values (`useNullCDE`) to the eight properties above that have a value list.
 
 # Data Model version 4.7.0
-* Validates six assay properties against the permissible values of their caDSR CDEs. Each property previously accepted free text (`Type: string`) and now declares its caDSR CDE as its value source with an `Enum` reference:
+
+### 🛠️ Improvements
+* **Assay value sources**: Validates six assay properties against the permissible values of their caDSR CDEs. Each property previously accepted free text (`Type: string`) and now declares its caDSR CDE as its value source with an `Enum` reference:
   * `qc_status` (`assay`): CDE 16967966 v1
   * `library_preparation_kit` (`next_generation_sequencing_assay`): CDE 16964026 v1
   * `enrichment_kit` (`next_generation_sequencing_assay`): CDE 17006478 v1
   * `azimuth_reference` (`next_generation_sequencing_assay`): CDE 16967933 v1
   * `antigen_type` (`immune_assay`): CDE 17003293 v1
   * `positive_cell_detection` (`cell_based_assay`): CDE 16965685 v1
-* Adds the standard caDSR null values (`useNullCDE`) to the same six properties.
+* **Null values**: Adds the standard caDSR null values (`useNullCDE`) to the same six properties.
 
 # Data Model version 4.6.0
-* Updates the caDSR CDE names recorded on 19 properties of the `assay`, `next_generation_sequencing_assay`, `immune_assay`, and `cell_based_assay` nodes to match their current caDSR long names. CDE codes and versions are unchanged, so the values these properties accept are unchanged.
-* Removes the placeholder CDE bindings (`Code: 'TBD'`) from `immune_assay_record_id` and `cell_based_assay_record_id`.
+
+### 📝 Corrections
+* **CDE names**: Updates the caDSR CDE names recorded on 19 properties of the `assay`, `next_generation_sequencing_assay`, `immune_assay`, and `cell_based_assay` nodes to match their current caDSR long names. CDE codes and versions are unchanged, so the values these properties accept are unchanged.
+* **Placeholder CDEs**: Removes the placeholder CDE bindings (`Code: 'TBD'`) from `immune_assay_record_id` and `cell_based_assay_record_id`.
 
 # Data Model version 4.5.0
-* Reverses the direction of the `of_assay` relationship so that `next_generation_sequencing_assay`, `immune_assay`, and `cell_based_assay` each point to their parent `assay` node, matching the child-to-parent direction used throughout the model.
+
+### 📝 Corrections
+* **Assay relationship direction**: Reverses the direction of the `of_assay` relationship so that `next_generation_sequencing_assay`, `immune_assay`, and `cell_based_assay` each point to their parent `assay` node, matching the child-to-parent direction used throughout the model.
 
 # Data Model version 4.4.0
-* Adds 'Alternative Treatment Decision' as a new permissible value for `off_treatment_reason`.
-* Adds 'Alternative Treatment Decision' as a new permissible value for `off_study_reason`.
-* Adds 'Ion AmpliSeq' as a new permissible value for `library_preparation_kit`.
-* Adds NullCDE values to properties `primary_diagnosis_disease_group`, `snomed_disease_code` and `specimen_type`.
+
+### 🛠️ Improvements
+* **Off treatment reason**: Adds 'Alternative Treatment Decision' as a new permissible value for `off_treatment_reason`.
+* **Off study reason**: Adds 'Alternative Treatment Decision' as a new permissible value for `off_study_reason`.
+* **Library preparation kit**: Adds 'Ion AmpliSeq' as a new permissible value for `library_preparation_kit`.
+* **Null values**: Adds NullCDE values to properties `primary_diagnosis_disease_group`, `snomed_disease_code` and `specimen_type`.
 
 # Data Model version 4.3.0
-* Disables CDE for `age_at_enrollment` and changes the definition to reflect this property is reported in years.
-* Updates `age_at_enrollment` to only allow whole number values between 1 and 90.
-* Adds new permissible values to property `primary_diagnosis_disease_group`.
-* Updates the definition for property `primary_diagnosis_disease_group`.
+
+### 🛠️ Improvements
+* **Age at enrollment**: Disables CDE for `age_at_enrollment` and changes the definition to reflect this property is reported in years.
+* **Age at enrollment range**: Updates `age_at_enrollment` to only allow whole number values between 1 and 90.
+* **Primary diagnosis disease group**: Adds new permissible values to property `primary_diagnosis_disease_group`.
+
+### 📝 Corrections
+* **Primary diagnosis disease group definition**: Updates the definition for property `primary_diagnosis_disease_group`.
 
 # Data Model version 4.2.0
-* Changes the permissible value 'NCI-MATCH' to 'MATCH' for `program_short_name`.
-* Adds 'Comorbidity' as a new permissible value for `off_study_reason`.
-* Adds 'Medical Aid in Dying' as a new permissible value for `primary_cause_of_death`.
-* Adds 'Pathology Imaging' as a new permissible value for `data_file_type`.
-* Adds five new permissible values for `ctep_disease_term`.
+
+### 🛠️ Improvements
+* **Program short name**: Changes the permissible value 'NCI-MATCH' to 'MATCH' for `program_short_name`.
+* **Off study reason**: Adds 'Comorbidity' as a new permissible value for `off_study_reason`.
+* **Primary cause of death**: Adds 'Medical Aid in Dying' as a new permissible value for `primary_cause_of_death`.
+* **Data file type**: Adds 'Pathology Imaging' as a new permissible value for `data_file_type`.
+* **CTEP disease term**: Adds five new permissible values for `ctep_disease_term`.
 
 ## Data Model version 4.1.1
 * Updates `study_age_group` to enable multiple values that may be provided as a pipe-separated list.
