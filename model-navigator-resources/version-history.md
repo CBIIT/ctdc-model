@@ -184,7 +184,7 @@ Aligns the sequencing properties on the `next_generation_sequencing_assay` node 
 ### Data Model version 3.0.0
 
 * Removes the targeted_therapy and non_targeted_therapy nodes and replaced with a generic therapy node.  This new node contains a flag to indicate which type of therapy it corresponds to.
-**Breaking change** — records previously submitted as Targeted_Therapy or Non_Targeted_Therapy will no longer validate against this version.
+**Breaking change**: records previously submitted as Targeted_Therapy or Non_Targeted_Therapy will no longer validate against this version.
 * Adds NullCDE flags to `specimen_type`, `specimen_category` and `tissue_category`.
 
 ### Data Model version 2.1.1
@@ -201,7 +201,7 @@ Aligns the sequencing properties on the `next_generation_sequencing_assay` node 
 
 Release Date: 5/13/26
 
-* Renames the `Radiology Images` enumerated value on the data\_file\_type property to `Radiology Imaging`. **Breaking change** — records previously submitted with `Radiology Images` will no longer validate against this version.
+* Renames the `Radiology Images` enumerated value on the data\_file\_type property to `Radiology Imaging`. **Breaking change**: records previously submitted with `Radiology Images` will no longer validate against this version.
 * Disables the CDE binding for the data\_file\_type property (caDSR Code 14824731, Electronic Data File Content Type) pending re-binding. The property and its enumerations remain in place; only the term mapping is suspended.
 
 ### Data Model version 1.23.0
