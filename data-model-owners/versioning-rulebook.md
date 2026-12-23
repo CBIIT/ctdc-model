@@ -283,7 +283,7 @@ No effect on validation. Check whether the Navigator or application renders valu
 2. **Classify every hunk** with Sections 4 and 5. A scratch table of change to class is enough. For any `Enum:` hunk, check the `Code:` first.
 3. **Take the maximum:** MAJOR over MINOR over PATCH.
 4. **Apply the bump**, resetting lower digits.
-5. **Write the release notes from the same table**, so notes and number cannot disagree. Every MAJOR-class item gets a `**Breaking change**: <what stops validating>` line. Every disabled CDE gets a line naming the property and stating that its accepted values are now the model's list.
+5. **Write the release notes from the same table**, so notes and number cannot disagree. Every MAJOR-class item goes under the `💥 Breaking Changes` heading as `* **<Label>**: <what stops validating>` (Contribution SOP, Section 5, step 2). Every disabled CDE gets a line naming the property and stating that its accepted values are now the model's list.
 
 ### The three escape hatches
 
@@ -317,7 +317,7 @@ Most MAJOR-class changes can be staged across two releases:
 | Set the old property to `Req: 'No'`; write "Deprecated: use `<new>`" in its `Desc` | |
 | Add the new enum value; keep the old one | Remove the old value |
 | Add the new node; load both | Remove the old node |
-| Announce under a **Deprecated** heading in the release notes | Restate in the breaking-change line |
+| Announce under a **Deprecated** heading in the release notes | Restate under 💥 Breaking Changes |
 
 MDF has no deprecation flag, so deprecation is real only when it is **written into the model** (`Desc`) and the release notes, and it **names the removal target** ("planned for removal in 3.0.0").
 
@@ -339,13 +339,13 @@ Copy into the description of the `develop` to `prod` pull request.
 
 **Files**
 - [ ] `model-desc/ctdc_model_file.yaml` `Version:` holds the release number
-- [ ] `model-navigator-resources/version-history.md` has an entry for that number, with `**Breaking change**` lines for MAJOR items
+- [ ] `model-navigator-resources/version-history.md` has an entry for that number in the release notes layout (Contribution SOP, Section 5, step 2), with every MAJOR item under 💥 Breaking Changes
 - [ ] `Props:` lists and `PropDefinitions:` changed together
 - [ ] No `Code: 'TBD'`; every property declares a quoted `Req:`
 
 **Release**
 - [ ] Tag created on `prod` after the merge, equal to the YAML number, digits only
-- [ ] GitHub Release created with the notes
+- [ ] GitHub Release titled `CTDC Data Model v.<version>`, with the notes and the pull request list (Contribution SOP, Section 5, step 6)
 - [ ] `cache/content.json` on `stage` and `prod` in `CBIIT/crdc-datahub-models` shows the new version
 - [ ] Spot-checked in the Navigator in each environment
 
