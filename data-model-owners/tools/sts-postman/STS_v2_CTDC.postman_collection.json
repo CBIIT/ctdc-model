@@ -1,0 +1,919 @@
+{
+  "info": {
+    "_postman_id": "d262a358-4f55-510d-a0a9-0ce9b7052440",
+    "name": "STS v2 (CTDC)",
+    "description": "Simple Terminology Service v2 (CBIIT/bento-sts-monorepo). Built by sts_postman.py from the STS source. STS is reachable only on the NIH VPN.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "edp",
+      "item": [
+        {
+          "name": "Get PV terms for a given EDP origin, id and version.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/edp/{{edpOrigin}}/{{edpId}}/{{edpVersion}}/terms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "edp",
+                "{{edpOrigin}}",
+                "{{edpId}}",
+                "{{edpVersion}}",
+                "terms"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get PV terms for a given EDP origin, id and version."
+          }
+        }
+      ]
+    },
+    {
+      "name": "edps",
+      "item": [
+        {
+          "name": "Get all extended definition property (EDP) defining terms, filtered by the origin (authori",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/edps/{{edpOrigin}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "edps",
+                "{{edpOrigin}}"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all extended definition property (EDP) defining terms, filtered by the origin (authority) of the terms (e.g., 'caDSR' for CDEs)"
+          }
+        },
+        {
+          "name": "Get model properties that use a given EDP as their permissible value list source.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/edps/{{edpOrigin}}/{{edpId}}/{{edpVersion}}/properties",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "edps",
+                "{{edpOrigin}}",
+                "{{edpId}}",
+                "{{edpVersion}}",
+                "properties"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get model properties that use a given EDP as their permissible value list source."
+          }
+        }
+      ]
+    },
+    {
+      "name": "id",
+      "item": [
+        {
+          "name": "Get MDB entity with specified nanoid",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/id/{{nanoid}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "id",
+                "{{nanoid}}"
+              ],
+              "query": []
+            },
+            "description": "Get MDB entity with specified nanoid"
+          }
+        }
+      ]
+    },
+    {
+      "name": "model",
+      "item": [
+        {
+          "name": "Get all versions for specified model",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/versions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "versions"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all versions for specified model"
+          }
+        },
+        {
+          "name": "Get latest version of specified model",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/latest-version",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "latest-version"
+              ],
+              "query": []
+            },
+            "description": "Get latest version of specified model"
+          }
+        },
+        {
+          "name": "Get all nodes for specified model",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/nodes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "nodes"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all nodes for specified model"
+          }
+        },
+        {
+          "name": "Get number of nodes for specified model",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/nodes/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "nodes",
+                "count"
+              ],
+              "query": []
+            },
+            "description": "Get number of nodes for specified model"
+          }
+        },
+        {
+          "name": "Retrieve a specified node from a model",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/node/{{nodeHandle}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "node",
+                "{{nodeHandle}}"
+              ],
+              "query": []
+            },
+            "description": "Retrieve a specified node from a model"
+          }
+        },
+        {
+          "name": "Get all properties for specified node",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/node/{{nodeHandle}}/properties",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "node",
+                "{{nodeHandle}}",
+                "properties"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all properties for specified node"
+          }
+        },
+        {
+          "name": "Get number of properties for specified node",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/node/{{nodeHandle}}/properties/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "node",
+                "{{nodeHandle}}",
+                "properties",
+                "count"
+              ],
+              "query": []
+            },
+            "description": "Get number of properties for specified node"
+          }
+        },
+        {
+          "name": "Retrieve a specified property from a model",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/node/{{nodeHandle}}/property/{{propHandle}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "node",
+                "{{nodeHandle}}",
+                "property",
+                "{{propHandle}}"
+              ],
+              "query": []
+            },
+            "description": "Retrieve a specified property from a model"
+          }
+        },
+        {
+          "name": "Get the terms (acceptable values) for specified property, if applicable to property.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/node/{{nodeHandle}}/property/{{propHandle}}/terms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "node",
+                "{{nodeHandle}}",
+                "property",
+                "{{propHandle}}",
+                "terms"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get the terms (acceptable values) for specified property, if applicable to property."
+          }
+        },
+        {
+          "name": "Get number of terms for specified property",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/node/{{nodeHandle}}/property/{{propHandle}}/terms/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "node",
+                "{{nodeHandle}}",
+                "property",
+                "{{propHandle}}",
+                "terms",
+                "count"
+              ],
+              "query": []
+            },
+            "description": "Get number of terms for specified property"
+          }
+        },
+        {
+          "name": "Get a specific term value for specified property",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/model/{{modelHandle}}/version/{{versionString}}/node/{{nodeHandle}}/property/{{propHandle}}/term/{{termValue}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model",
+                "{{modelHandle}}",
+                "version",
+                "{{versionString}}",
+                "node",
+                "{{nodeHandle}}",
+                "property",
+                "{{propHandle}}",
+                "term",
+                "{{termValue}}"
+              ],
+              "query": []
+            },
+            "description": "Get a specific term value for specified property"
+          }
+        }
+      ]
+    },
+    {
+      "name": "models",
+      "item": [
+        {
+          "name": "Get info on available models",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/models/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get info on available models"
+          }
+        },
+        {
+          "name": "Get number of available models",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/models/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models",
+                "count"
+              ],
+              "query": []
+            },
+            "description": "Get number of available models"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "item": [
+        {
+          "name": "Get list of tag values having specified tag key",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tag/{{tagKey}}/values",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tag",
+                "{{tagKey}}",
+                "values"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get list of tag values having specified tag key"
+          }
+        },
+        {
+          "name": "Get list of entities tagged by key:value",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tag/{{tagKey}}/{{tagValue}}/entities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tag",
+                "{{tagKey}}",
+                "{{tagValue}}",
+                "entities"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get list of entities tagged by key:value"
+          }
+        },
+        {
+          "name": "Get number of entities tagged by key:value",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tag/{{tagKey}}/{{tagValue}}/entities/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tag",
+                "{{tagKey}}",
+                "{{tagValue}}",
+                "entities",
+                "count"
+              ],
+              "query": []
+            },
+            "description": "Get number of entities tagged by key:value"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "item": [
+        {
+          "name": "Get all tag nodes in MDB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tags/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tags"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all tag nodes in MDB"
+          }
+        },
+        {
+          "name": "Get number of tags present in MDB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tags/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tags",
+                "count"
+              ],
+              "query": []
+            },
+            "description": "Get number of tags present in MDB"
+          }
+        }
+      ]
+    },
+    {
+      "name": "terms",
+      "item": [
+        {
+          "name": "Get Permissible Values and Synonyms for a model, optionally filtered by property and versi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/terms/model-pvs/{{modelHandle}}/{{property}}?version={{versionString}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "terms",
+                "model-pvs",
+                "{{modelHandle}}",
+                "{{property}}"
+              ],
+              "query": [
+                {
+                  "key": "version",
+                  "value": "{{versionString}}"
+                },
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get Permissible Values and Synonyms for a model, optionally filtered by property and version."
+          }
+        },
+        {
+          "name": "Get PVs for a given CDE id and version.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/terms/cde-pvs/{{cdeId}}/{{cdeVersion}}/pvs?use_null_cde={{useNullCde}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "terms",
+                "cde-pvs",
+                "{{cdeId}}",
+                "{{cdeVersion}}",
+                "pvs"
+              ],
+              "query": [
+                {
+                  "key": "use_null_cde",
+                  "value": "{{useNullCde}}"
+                },
+                {
+                  "key": "skip",
+                  "value": "{{skip}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get PVs for a given CDE id and version."
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "modelHandle",
+      "value": "CTDC"
+    },
+    {
+      "key": "versionString",
+      "value": "4.10.0"
+    },
+    {
+      "key": "nodeHandle",
+      "value": "diagnosis"
+    },
+    {
+      "key": "propHandle",
+      "value": "ctep_disease_term"
+    },
+    {
+      "key": "termValue",
+      "value": "AIDS-related Kaposi sarcoma"
+    },
+    {
+      "key": "cdeId",
+      "value": "16476366"
+    },
+    {
+      "key": "cdeVersion",
+      "value": "1"
+    },
+    {
+      "key": "useNullCde",
+      "value": "false"
+    },
+    {
+      "key": "edpOrigin",
+      "value": "CRDC"
+    },
+    {
+      "key": "edpId",
+      "value": "CRDC0010"
+    },
+    {
+      "key": "edpVersion",
+      "value": "2"
+    },
+    {
+      "key": "cdeOrigin",
+      "value": "caDSR"
+    },
+    {
+      "key": "nanoid",
+      "value": "0wNzGF"
+    },
+    {
+      "key": "tagKey",
+      "value": "Category"
+    },
+    {
+      "key": "tagValue",
+      "value": "clinical"
+    },
+    {
+      "key": "property",
+      "value": "ctep_disease_term"
+    },
+    {
+      "key": "skip",
+      "value": "0"
+    },
+    {
+      "key": "limit",
+      "value": "20"
+    }
+  ]
+}

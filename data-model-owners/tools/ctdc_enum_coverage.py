@@ -55,6 +55,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import os
 import sys
 from collections import defaultdict
@@ -299,9 +300,22 @@ def _collect_values(obj, acc: set):
             _collect_values(v, acc)
 
 
+# caDSR NullCDE: when a property's caDSR Term sets useNullCDE, MDB adds these values to the
+# property's list when STS and the Data Hub serve it. EDP-backed properties do not get them
+# (null values have to be part of the EDP itself).
+NULL_CDE = {"origin": "caDSR", "code": "16476366", "version": "1"}
+NULL_KEY = f"{NULL_CDE['origin']}:{NULL_CDE['code']}:{NULL_CDE['version']}"
+
+
+def gets_null_cde(row: dict) -> bool:
+    return bool(row.get("useNullCDE")) and row.get("origin") in ("caDSR", "literal")
+
+
 def fetch_pvs(refs: list[dict]) -> dict:
     out = {}
     s = requests.Session()
+    if any(gets_null_cde(r) for r in refs):
+        refs = list(refs) + [dict(NULL_CDE, property="(NullCDE)")]
     for r in refs:
         key = f"{r['origin']}:{r['code']}:{r['version']}"
         if key in out:
@@ -367,6 +381,14 @@ def _terms(pdef):
     return sorted((str(t.get("Code")), str(t.get("Version"))) for t in pdef.get("Term") or [] if isinstance(t, dict))
 
 
+def _ref_matches_term(vsrc: str, pdef: dict) -> bool:
+    """True when an Enum reference ("ref caDSR:<code> v<version>") names the same CDE and
+    version as a Term entry of the old definition. The Portal already validated against
+    that Term CDE's list (Rulebook 1.1), so the conversion changes no accepted values."""
+    m = re.match(r"ref caDSR:(\S+) v(\S+)", vsrc)
+    return bool(m) and (m.group(1), m.group(2)) in _terms(pdef)
+
+
 def _req(pdef):
     v = pdef.get("Req")
     return {True: "Yes", False: "No"}.get(v, str(v) if v is not None else "No")
@@ -415,6 +437,8 @@ def classify_props(old: dict, new: dict, new_node_props: set | None = None) -> l
             b_list = vb.startswith(("ref", "literal"))
             if a_typed and b_list:
                 add(p, "MAJOR", f"Type change {va} to {vb} (4.2: every Type change)", "no_data")
+            elif a_free and b_list and _ref_matches_term(vb, a):
+                add(p, "MINOR", f"Enum names the Term CDE: {va} to {vb}; accepted values unchanged (1.1, 4.4)")
             elif a_free and b_list:
                 add(p, "MAJOR", f"Free text to value list: {va} to {vb} (4.4)", "coverage")
             elif va.startswith(("ref", "literal")) and vb.startswith("Type: string"):
@@ -615,6 +639,9 @@ def main():
 
     if a.pvs_json:
         pvs = json.loads(Path(a.pvs_json).read_text())
+        if NULL_KEY not in pvs and not a.no_sts and any(gets_null_cde(r) for r in rows):
+            print("Fetching NullCDE values from STS ...")
+            pvs.update(fetch_pvs([dict(NULL_CDE, property="(NullCDE)")]))
     elif a.no_sts:
         pvs = {}
     else:
@@ -627,7 +654,17 @@ def main():
         key = f"{r['origin']}:{r['code']}:{r['version']}"
         if r["origin"] == "literal" and key not in pvs:
             pvs[key] = {"status": "ok", "values": sorted(set(r["literal"]))}
-        v, missing, case_only = verdict(r, observed, pvs.get(key))
+        info = pvs.get(key)
+        pv_count = (info or {}).get("count", len((info or {}).get("values", [])))
+        if info is not None and info.get("status") == "ok" and gets_null_cde(r):
+            nulls = pvs.get(NULL_KEY) or {}
+            if nulls.get("status") == "ok" and nulls.get("values"):
+                info = dict(info, values=sorted(set(info["values"]) | set(nulls["values"])),
+                            status="ok", note="+ NullCDE")
+                pv_count += len(set(nulls["values"]) - set((pvs[key] or {}).get("values", [])))
+            else:
+                info = dict(info, note="NullCDE values unavailable: null values may show as gaps")
+        v, missing, case_only = verdict(r, observed, info)
         obs = {k: o for k, o in (observed.get(r["property"]) or {}).items() if k != "<null>"}
         report.append({
             **{k: r[k] for k in ("property", "before", "origin", "code", "version", "type_change",
@@ -636,15 +673,15 @@ def main():
             "distinct_values": len(obs),
             "records_with_value": sum(o["n"] for o in obs.values()),
             "studies": ",".join(sorted({s for o in obs.values() for s in o["studies"]})),
-            "pv_status": (pvs.get(key) or {}).get("status", "not fetched"),
-            "pv_count": (pvs.get(key) or {}).get("count", len((pvs.get(key) or {}).get("values", []))),
+            "pv_status": " ".join(x for x in ((info or {}).get("status", "not fetched"),
+                                              (info or {}).get("note", "")) if x),
+            "pv_count": pv_count,
             "missing_values": " | ".join(missing),
         })
         for m in missing:
             gaps.append({"property": r["property"], "value": m, "records": obs[m]["n"],
                          "studies": ",".join(obs[m]["studies"]),
-                         "case_only": m in case_only,
-                         "useNullCDE_may_cover": r["useNullCDE"]})
+                         "case_only": m in case_only})
         if v == "NOT_IN_API":
             cypher.append(CYPHER.format(prop=r["property"]))
 
@@ -653,8 +690,7 @@ def main():
         w.writeheader()
         w.writerows(report)
     with open(out / "gaps.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["property", "value", "records", "studies", "case_only",
-                                          "useNullCDE_may_cover"])
+        w = csv.DictWriter(f, fieldnames=["property", "value", "records", "studies", "case_only"])
         w.writeheader()
         w.writerows(gaps)
     # Version recommendation

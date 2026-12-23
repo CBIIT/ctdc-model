@@ -19,15 +19,16 @@
 | Rename a property, node, or relationship | **MAJOR** | A rename is a remove plus an add |
 | Loosen `Req` (`'Yes'` to `'No'` or `Preferred`) | **MINOR** | Loosening a constraint |
 | Tighten `Req` (`'No'` or `Preferred` to `'Yes'`) | **MAJOR** | Tightening a constraint |
-| Change `Type`: any change, including `string` to a list, adding or changing `units`, or "fixing" it | **MAJOR** | Values cast, store, and query differently |
+| Change `Type`: any change, including `string` to a list, adding or changing `units`, or "fixing" it | **MAJOR**, or **MINOR** with escape hatch 1 or 3 | Values cast, store, and query differently |
 | `Enum:` value added | **MINOR** | Vocabulary expands; old values still valid |
 | `Enum:` value removed, commented out, or respelled | **MAJOR** | Previously valid data now fails validation |
-| `Type:` replaced by an `Enum:` (literal or reference) | **MAJOR**, or **MINOR** with the coverage check | Narrows from free text to a list; see Section 4.4 |
-| `Enum:` replaced by `Type: string` | **MINOR** | Relaxes to free text |
+| `Type:` replaced by an `Enum:` (literal or reference) | **MAJOR**, or **MINOR** with the coverage check or escape hatch 3 | Narrows from free text to a list; see Section 4.4 |
+| `Enum:` replaced by `Type: string` | **MINOR** | Relaxes to free text, unless a `Term:` CDE with a list still validates it |
+| `Type:` replaced by an `Enum:` naming the same CDE and version as the `Term:` | **MINOR** | No accepted value changes: the Portal already served the `Term:` CDE's list (Section 1.1) |
 | `Enum:` reference swapped, or moved to a later caDSR CDE version | **MAJOR**, or **MINOR** with the coverage check | A different value set, or one that may have lost values |
 | Add `useNullCDE: Yes` to a property with a value list | **MINOR** | Adds null values |
 | Remove `useNullCDE` from a property with a value list | **MAJOR** | Removes accepted values |
-| `Term:` added, removed, or re-coded | **MINOR** | Meaning metadata; no validation effect. **MAJOR** if it redefines the property |
+| `Term:` added, removed, or re-coded | **MINOR** | Meaning metadata. **MAJOR** if it redefines the property, or if the property has an `Enum:` and the change alters which list STS serves (Section 1.1) |
 | Loosen a relationship multiplicity | **MINOR** | Loosening |
 | Tighten a relationship multiplicity | **MAJOR** | Tightening |
 | Remove a `Mul:` declaration | **MINOR** | Falls back to the `many_to_many` default, always a loosening |
@@ -55,20 +56,25 @@ That is why "we only fixed a mistake" is never, by itself, a reason to call some
 
 ### 1.1 Which list actually validates: read this before classifying anything
 
-The Submission Portal asks **MDB** (through STS) for each property's permissible values by **model, model version, and property**. Since EDPs went live in early September 2026, MDB answers from `Type:` and `Enum:` only:
+The Submission Portal asks **MDB** (through STS, `/terms/model-pvs/<model>/<property>?version=<version>`) for each property's permissible values by **model, model version, and property**. A caDSR CDE in `Term:` comes first:
 
 | Property state | What validates |
 |---|---|
-| `Enum:` with literal values | That list |
-| `Enum:` with one reference to a caDSR CDE or a CRDC EDP | That value set, at the referenced version |
-| `useNullCDE: Yes` in the property's caDSR `Term:` entry | Adds the standard null values to either list above |
-| `Type:` (`string`, `integer`, `number`, a pattern) | No list: any value of that type |
+| A caDSR `Term:` CDE that has its own permissible values | That CDE's list, at the `Term:` version, **whatever `Type:` or `Enum:` say** |
+| `Enum:` with literal values, and no `Term:` CDE with a list | That list |
+| `Enum:` with one reference to a caDSR CDE or a CRDC EDP, and no `Term:` CDE with a list | That value set, at the referenced version |
+| `useNullCDE: Yes` in the property's caDSR `Term:` entry | Adds the standard null values to any list above |
+| `Type:` (`string`, `integer`, `number`, a pattern), and no `Term:` CDE with a list | No list: any value of that type |
 
-**`Term:` is never examined for values.** It records meaning. Before September 2026 the Portal did use a `Term:` CDE's values, so properties written then with a CDE in `Term:` and `Type: string` silently became free text when EDPs launched. That was a platform change, not a model release, and it is the largest open risk in models of that era (Appendix B).
+**A `Term:` CDE with a list validates.** STS serves the `Term:` CDE's permissible values first and falls back to the `Enum:` only when the `Term:` CDE has no list (MDB design, confirmed in #data-modeling, December 2026). Verified on 23 December 2026 against CTDC 4.10.0: `/terms/model-pvs/CTDC/sex?version=4.10.0` (`Type: string`, CDE 7572817 v3) returns Female, Male, and Unknown, and `/terms/model-pvs/CTDC/ecog_ps?version=4.10.0` (`Type: integer`, CDE 88 v5.1) returns 0 to 5. Guidance from August and September 2026 said a `Term:` alone created no list; that is not what STS serves. So adding, removing, or re-coding a `Term:` can change what validates on any property (Section 4.4).
+
+**Check the right endpoint.** STS's `/model/<model>/version/<version>/node/<node>/property/<property>/terms` reads only the MDF `Enum:`: for the same 4.10.0 `sex` it answers that the property "does not use an acceptable value set." It shows what the MDF declares, not what submitters face. Use `/terms/model-pvs` for that.
+
+**Why convert `Term`-only properties anyway.** MDF validators and the tools that read the MDF (bento-mdf, the Data Model Navigator) take values only from `Enum:`, so a property with a listed CDE in `Term:` and a `Type:` looks like free text to them even though the Portal enforces the list. Naming the same CDE in `Enum:` makes the model say what the Portal already does (Section 4.4).
 
 Two consequences shape the rest of this document:
 
-- **Every `Enum:` validates.** There is no longer an "inert" display-only `Enum:`, so every value removal is a MAJOR-class change.
+- **Every list validates.** A literal `Enum:`, an `Enum:` reference, or a `Term:` CDE with a list: there is no "inert" display-only list, so every value removal is a MAJOR-class change.
 - **A released version's values are fixed by its references.** MDB resolves by model version and by the referenced CDE or EDP version. caDSR can still add values to a CDE without a new version; those reach submitters only after the next model release (Owner's Guide, Section 6.2).
 
 ### 1.2 The most common mistake
@@ -145,7 +151,7 @@ Three procedural rules:
 | `Req` loosened (`'Yes'` to `Preferred` or `'No'`) | MINOR | |
 | `Req` between `Preferred` and `'No'` | MINOR | Neither fails validation, but submitter guidance changes |
 | `Req` tightened (`'No'` or `Preferred` to `'Yes'`) | MAJOR | |
-| `Type` changed: **any** change | **MAJOR** | Includes `string` to `number` or `integer`, `number` to `integer`, `string` to a list (`value_type: list`), and adding, removing, or changing `units`. "The values were always numeric" and "a single value is still a valid list" are not exemptions: the loader, the GraphQL schema, and the application all change behavior |
+| `Type` changed: **any** change | **MAJOR** | Includes `string` to `number` or `integer`, `number` to `integer`, `string` to a list (`value_type: list`), and adding, removing, or changing `units`. "The values were always numeric" and "a single value is still a valid list" are not exemptions: the loader, the GraphQL schema, and the application all change behavior. Escape hatch 1 applies if the property holds no data, and escape hatch 3 if all its data is in closed studies (Section 6) |
 | Change `Src` (for example `Data Submitter` to `Data Hub`) | MINOR | Changes who populates the field |
 | Fix a `Desc` typo, clarify wording, add an example | PATCH | Unless the new description changes what the property means; then it is a semantic redefinition: MAJOR |
 | Add a definition no node references | PATCH | Inert until wired into `Props:`, but flag it in review: usually an oversight |
@@ -173,11 +179,12 @@ The multiplicity ladder, most to least permissive: `many_to_many`, then `one_to_
 
 > **Changing *which list* a property validates against is breaking. Moving to a later version of the same list is not, unless that version removes values.**
 
-Since early September 2026 only `Type:` and `Enum:` decide what validates (Section 1.1). A property's `Term:` is meaning, not values.
+A property validates against its `Term:` CDE's list when that CDE has one, and otherwise against its `Enum:` (Section 1.1). So a `Term:` is meaning only when its CDE has no list of its own.
 
 | What the diff shows | Bump | Notes |
 |---|---|---|
-| `Type:` (free text or number) replaced by an `Enum:` reference or a literal `Enum:` | **MAJOR**, or **MINOR** with the coverage check | The property narrows from "anything" to a list. This is the change CTDC makes when it converts `Term`-only CDE properties to `Enum:` references |
+| `Type: string` replaced by an `Enum:` reference naming the same CDE and version as the property's `Term:` | **MINOR** | No accepted value changes: the Portal already served that CDE's list. The MDF and the tools that read it now show the list. CTDC 5.0.0 made this change to 62 properties. From `Type: integer` or `number`, Section 4.2's `Type` rule also applies |
+| `Type:` (free text or number) replaced by an `Enum:` reference or a literal `Enum:`, when no `Term:` CDE already supplied that list | **MAJOR**, or **MINOR** with the coverage check | The property narrows from "anything" to a list |
 | `Enum:` reference or literal `Enum:` replaced by `Type: string` | **MINOR** | Relaxes to free text. Escalate under Section 5.5's consumer conditions |
 | Literal `Enum:` replaced by an `Enum:` reference | **MAJOR**, or **MINOR** with the coverage check | A different authority: the referenced set must contain every value in the data |
 | `Enum:` reference replaced by a literal `Enum:` | **MAJOR**, or **MINOR** with the coverage check | Same check, in the other direction |
@@ -186,8 +193,9 @@ Since early September 2026 only `Type:` and `Enum:` decide what validates (Secti
 | `Enum:` reference moved to a later `Version:` of the same CRDC EDP | **MINOR**, unless the EDP's change notes show removed values | Ask the MDB team, or diff the two versions in `bento-edps` |
 | Add `useNullCDE: Yes` to a property with a value list | **MINOR** | Adds null values |
 | Remove `useNullCDE` from a property with a value list | **MAJOR**, or **MINOR** with escape hatch 1 | Removes accepted values |
-| Add or remove `useNullCDE` on a `Type:` property | **PATCH** | Free text already accepts null values |
-| `Term:` entry added, removed, or its `Code:`/`Version:` changed | **MINOR** | Changes what the property means in MDB and the Navigator, which harmonization and partners rely on. Does not change validation |
+| Add or remove `useNullCDE` on a `Type:` property | **PATCH** when its `Term:` CDE has no list (free text already accepts null values); otherwise as for a property with a value list | A `Term:` CDE with a list validates whatever the `Type:` says |
+| `Term:` entry added, removed, or its `Code:`/`Version:` changed | **MINOR** | Changes what the property means in MDB and the Navigator, which harmonization and partners rely on. Does not change validation when neither the old nor the new `Term:` CDE has a list of its own |
+| `Term:` change that changes which list STS serves (a `Term:` CDE with its own list added, removed, or swapped), on any property | **MAJOR**, or **MINOR** with the coverage check | A different value set, exactly like swapping the `Enum:` reference. On a `Type:` property, adding a listed CDE narrows it from free text to that list. Example: CTDC 5.0.0 removed CDE 16464896 from `ctep_disease_term`'s `Term:`, so the CRDC0010 EDP in its `Enum:` took effect |
 | `Term:` change that **redefines** the property (a different concept, unit, or scale) | **MAJOR** | Old data now means something else. Example: CTDC 4.1.1 moved `age_at_enrollment` from a years CDE to a days CDE |
 | `Term.Tags` (`Provenance`, `Added`) | **PATCH** | Human-read metadata |
 | `Code: 'TBD'` | **Never release this** | In an `Enum:` reference MDB cannot resolve it and validation fails |
@@ -201,7 +209,7 @@ MATCH (n:<node>) WHERE n.<property> IS NOT NULL
 RETURN DISTINCT n.<property> AS value, count(*) AS records ORDER BY value
 ```
 
-**With the result in the PR showing full coverage, MINOR. Without it, or with gaps, MAJOR.** Re-run it at release time if data landed in between. Include any null values previously supplied by `useNullCDE`.
+**With the result in the PR showing full coverage, MINOR. Without it, or with gaps, MAJOR**, unless every gap is in a closed study (escape hatch 3, Section 6). Re-run it at release time if data landed in between. Include any null values previously supplied by `useNullCDE`.
 
 **Automated check:** [`tools/ctdc_enum_coverage.py`](./tools/README.md) runs this check for every converted property at once. It reads the values in the data through the CTDC GraphQL API and the new lists from STS, writes this Cypher for properties the API does not expose, classifies every change since the last release tag against this Rulebook, and recommends the version. Paste its `coverage.md` in the PR as the evidence.
 
@@ -209,11 +217,12 @@ RETURN DISTINCT n.<property> AS value, count(*) AS records ORDER BY value
 
 #### Converting `Term`-only CDE properties to `Enum:` references
 
-Models written before September 2026 (CTDC especially) have many properties with an enumerated CDE in `Term:` and `Type: string`. Today they accept free text. Converting them restores the intended validation and narrows each property, so:
+Models written before EDPs (CTDC especially) have many properties with an enumerated CDE in `Term:` and a `Type:`. The Portal already validates them against that CDE (Section 1.1); only the MDF does not say so. Converting one is **MINOR, with no coverage check needed**, when:
 
-1. Run the coverage check per property against the referenced CDE's values. Properties with full coverage convert as MINOR.
-2. Properties with gaps are either corrected in the data first, or released together as a MAJOR with a breaking-change line naming them.
-3. Free text accumulated since September 2026 is the most likely source of gaps; check those values first.
+1. The `Enum:` names the same CDE **and version** as the `Term:`. A different code or version is a reference swap (table above).
+2. The old `Type:` was `string`. From `integer` or `number`, Section 4.2's `Type` rule applies as well, because the loader stores the values differently.
+
+The release notes say accepted values are unchanged. Running the coverage tool is still worthwhile: a gap it finds is a value that entered the data without passing the Portal, which is a data-quality finding, not a versioning one.
 
 **Reviewer's obligation:** any PR that changes an `Enum:`, a `Type:`, or `useNullCDE` must say which row of this table applies, with the evidence the row requires. Without it, the PR should not be approved.
 
@@ -276,12 +285,17 @@ No effect on validation. Check whether the Navigator or application renders valu
 4. **Apply the bump**, resetting lower digits.
 5. **Write the release notes from the same table**, so notes and number cannot disagree. Every MAJOR-class item gets a `**Breaking change**: <what stops validating>` line. Every disabled CDE gets a line naming the property and stating that its accepted values are now the model's list.
 
-### The two escape hatches
+### The three escape hatches
 
-Both replace a guess with a query, and both require the result in the PR.
+Each replaces a guess with evidence, and each requires that evidence in the PR.
 
 1. **No submitted data.** Any MAJOR in Section 4 or 5 drops to MINOR if the property holds nothing: `MATCH (n) WHERE n.<property> IS NOT NULL RETURN count(*)` returns 0.
 2. **Coverage on a change of value source** (Section 4.4): the new list contains every value in the data.
+3. **Data only in closed studies.** A change that narrows accepted values (Sections 4.4 and 5) or changes a `Type` drops to MINOR if every study holding data for the property is closed: fully loaded, and never to be submitted or revalidated again. A breaking change matters when someone must resubmit data that used to pass; a closed study never will, so its loaded values stay as they are and break no one.
+   * **Evidence in the PR:** the studies that hold data for the property (from `coverage.csv`, or the Cypher count grouped by study), and the data owner's confirmation that each is closed.
+   * **For a `Type` change, also confirm** that the backend and the portal do not depend on the stored type, since records loaded later are stored with the new type alongside the old.
+   * **Does not apply** to removals, renames, `Req` tightening, a new required property or relationship end, or a tightened multiplicity. Those change what every future submission must contain, whatever data is already loaded.
+   * **Release notes** still name the property and its new value source, as for the residual case in Section 4.4.
 
 ### When there is genuine disagreement
 
@@ -321,7 +335,7 @@ Copy into the description of the `develop` to `prod` pull request.
 - [ ] Any `Enum:` to `Type: string` change: release note says the field is now unvalidated
 - [ ] Any `useNullCDE` removed from a property with a value list: MAJOR, or escape hatch 1
 - [ ] Any `Term:` change that redefines a property (concept, unit, scale): MAJOR
-- [ ] Escape hatches, if claimed, backed by query results in the PR
+- [ ] Escape hatches, if claimed, backed by query results in the PR; escape hatch 3 also names each study holding data and confirms it is closed
 
 **Files**
 - [ ] `model-desc/ctdc_model_file.yaml` `Version:` holds the release number
@@ -339,14 +353,14 @@ Copy into the description of the `develop` to `prod` pull request.
 
 ## 9. Open findings in this repository
 
-Each is a finding about the repository as of November 2026, not a rule.
+Each is a finding about the repository as of December 2026, not a rule.
 
 | # | Finding | Evidence | Suggested action |
 |---|---|---|---|
-| 0 | **Up to 147 CDE-annotated properties accept free text** | 190 properties carry a caDSR `Code:` in `Term:`; none has an `Enum:` reference. 142 are `Type: string` and 5 are lists of strings. Since EDPs launched in early September 2026, the Portal does not read `Term:` for values (Section 1.1); the MDB team confirmed this in #data-modeling for `assessment_timepoint` | Identify which of those CDEs are enumerated in caDSR, then convert them to `Enum:` references under Section 4.4, starting with properties used by active submissions |
+| 0 | **CDE-annotated properties whose MDF does not declare their list** | On `prod` at 4.10.0, 179 properties carry a caDSR `Code:` in `Term:` and no `Enum:`. The Portal already validates those whose CDE has a list (Section 1.1), but the MDF, bento-mdf, and the Data Model Navigator show them as free text. 5.0.0 converts 62 of them | Convert the rest whose CDE is enumerated in caDSR, under "Converting `Term`-only CDE properties" (Section 4.4). Each is MINOR when the `Enum:` names the same CDE and version |
 | 1 | **CI does not run on `develop` to `prod` pull requests, and `test_val.py` cannot run** | `.github/workflows/model-test-and-deploy.yml` triggers on pull requests to `main`, `master`, `develop` and pushes to `main`, `master`; this repository has none of `main`, `master`. `model-desc/test_val.py` imports `MDFValidate` from `bento-mdf/validators/mdf-validate`, which does not exist in the pinned submodule | Add `prod` to both trigger lists, and replace `test_val.py` with the `test_mdf` command. Until then, reviewers validate locally with `test_mdf` (SOP, Section 8) |
 | 2 | **Three versions exist only in the lower tiers** | `1.23.0`, `2.1.1`, and `3.9.1` have release notes and appear in the Dev/QA version lists, but have no tag and never reached Stage or Prod. The `3.9.1` change (`Req: Preferred` to `'No'`) shipped inside `3.10.0` | Annotate those release-notes entries with the version that actually carried their content |
-| 3 | **Four properties carry `Code: 'TBD'`** | `dates_of_conduct`, `consent_group_id`, `immune_assay_record_id`, `cell_based_assay_record_id` | Bind a real CDE or remove the `Term:` entry. Validation is unaffected today (`Term:` is not read for values), so this is a MINOR metadata fix |
+| 3 | **Two released properties carry `Code: 'TBD'`** | `dates_of_conduct` and `consent_group_id`, on `prod` at 4.10.0. Both are already fixed on `develop` | Ships with the next release |
 | 4 | **One property declares no `Req:`** | `specimen_preservation_method` (added in 3.8.0) | Declare it explicitly |
 | 5 | **Suffixed tags exist, by design** | `1.8.0-mdf-fix` (and `_v2`), `1.9.0-mdf-fix`, `1.10.0-mdf-fix`, `1.12.0-mdf-fix`, `1.13.0-mdf-fix`: made in October 2026 at the MDB team's request so MDB could load those versions (`date_of_diagnosis` was listed on a node but its definition was commented out) | Keep them. Safe for the Portal only because their numbers are below the current release (Owner's Guide, Section 2) |
 | 6 | **The MDF schema allows exactly one of `Type:` or `Enum:` per property** | `mdf-schema.yaml` uses `oneOf` | Any `Enum:` removal must restore `Type:` in the same edit, or validation fails |
@@ -366,13 +380,13 @@ Each release is classified under the rules in force when it shipped. EDPs went l
 | 4.1.1 | `study_age_group` and `grant_or_affiliated_network`: `Type` changed from `string` to a list. `age_at_enrollment`: CDE swapped (`12299548` to `15742605`) and units changed from years to days | PATCH | **MAJOR** | :x: Three MAJOR-class changes. The units change is the most consequential: an `age_at_enrollment` of `45` was years and is now days |
 | 4.1.0 | 65 values added to the `specimen_type` `Enum:`; `assay_type` definition updated | MINOR | MINOR | :white_check_mark: |
 | 4.0.0 | Three renames (`icd_03_*` to `icd_o_3_*`, `icd_o_primary_site` to `icd_o_3_primary_site`); `specimen_category` and `primary_diagnosis_disease_group` tightened to required; CDE disabled on `primary_diagnosis_disease_group` with an `Enum:`; new `primary_disease_site_code` | MAJOR | MAJOR | :white_check_mark: Breaking changes called out line by line. **The model to copy** |
-| 3.10.0 | `Term:` code removed from `data_file_type`, which already had a literal `Enum:`; `Req: Preferred` changed to `'No'` on 83 properties (the untagged 3.9.1 content) | MINOR | MINOR | :white_check_mark: After the EDP launch the `Term:` change did not affect validation |
+| 3.10.0 | `Term:` code removed from `data_file_type`, which already had a literal `Enum:`; `Req: Preferred` changed to `'No'` on 83 properties (the untagged 3.9.1 content) | MINOR | MINOR | :warning: Under the rule the MDB team confirmed in December 2026 (Section 1.1), the `Term:` CDE (14824731 v2) had 27 values of its own, so removing it switched the served list to the literal `Enum:`: a value-source change, MAJOR unless the coverage check passed |
 | 3.9.0 | **Removed** `azimuth_reference_genome_version` and `tabula_sapiens_reference_genome_version`; added `tumor_figo_stage`, `tumor_r_iss_stage`; CDE versions bumped on six properties | MINOR | **MAJOR**, or MINOR with escape hatch 1 | :warning: Property removal is MAJOR unless neither property held data |
 | 3.8.0 | **Removed `Not Applicable`** from `program_short_name` (a literal `Enum:` since 3.5.0) and added a value; added `specimen_preservation_method` | MINOR | **MAJOR**, or MINOR with escape hatch 1 | :warning: Removing a value from a literal `Enum:` is MAJOR unless no record used it |
 | 3.7.0 | `Term:` code removed from `occupation`; `useNullCDE` removed from `radiological_procedure` | MINOR | MINOR | :white_check_mark: Both properties are `Type: string`, so after the EDP launch neither change affected validation |
 | 3.6.0 | `ncbi_taxonomy_id` and `ncbi_taxonomy_name` moved from `Type:` to a literal `Enum:`; `Term:` codes removed from nine more | MINOR | MINOR, **conditional** | :warning: Narrowing to a list: correct only if the coverage check passes for the two NCBI properties |
 | 3.5.0 | `program_name` and `program_short_name` moved from `Type: string` to literal `Enum:` lists; `useNullCDE` removed from both | MINOR | MINOR, **conditional** | :warning: Narrowing to a list: correct only if the coverage check passed |
-| 3.4.1 | `Enum:` blocks commented out on 47 CDE-annotated properties, `Type:` restored | PATCH | PATCH at the time | :warning: Correct under the pre-EDP behavior, when the `Term:` CDE validated. When EDPs launched days later, these 47 properties became free text along with every other `Term`-only property (finding 0) |
+| 3.4.1 | `Enum:` blocks commented out on 47 CDE-annotated properties, `Type:` restored | PATCH | PATCH at the time | :white_check_mark: Removing the `Enum:` did not change what validated: the `Term:` CDE kept supplying the list (Section 1.1) |
 
 ### Earlier releases (from the September 2026 audit)
 
@@ -396,22 +410,22 @@ Each release is classified under the rules in force when it shipped. EDPs went l
 
 ## Appendix B: Model snapshot
 
-Measured from `prod` at `Version: v4.1.1` (November 2026):
+Measured from `prod` at `Version: v4.10.0` (December 2026):
 
 | Metric | Count |
 |---|---|
 | Nodes | 23 |
 | Relationships (labels) | 7, with 30 ends |
-| Property definitions | 218 |
-| Properties with a literal `Enum:` (validated against the model's list) | 8: `program_name`, `program_short_name`, `ncbi_taxonomy_id`, `ncbi_taxonomy_name`, `primary_diagnosis_disease_group`, `snomed_disease_code`, `specimen_type`, `data_file_type` |
-| Properties with an `Enum:` reference to a CDE or EDP | 0 |
-| Properties with a live numeric caDSR `Code:` in `Term:` and no `Enum:` | 190: 142 `Type: string`, 5 lists of strings, 10 `integer`, 8 `number`, 25 other types |
-| Properties with `Code: 'TBD'` | 4 |
-| Properties with a live `useNullCDE` | 6 |
-| `Req: 'No'` / `'Yes'` / undeclared | 151 / 66 / 1 |
+| Property definitions | 224 |
+| Properties with a literal `Enum:` (validated against the model's list) | 9: `program_name`, `program_short_name`, `ncbi_taxonomy_id`, `ncbi_taxonomy_name`, `primary_diagnosis_disease_group`, `snomed_disease_code`, `specimen_type`, `reference_genome_assembly`, `data_file_type` |
+| Properties with an `Enum:` reference to a CDE or EDP | 14: 13 caDSR CDEs, 1 CRDC EDP |
+| Properties with a live numeric caDSR `Code:` in `Term:` and no `Enum:` | 179: 132 `Type: string`, 6 lists of strings, 10 `integer`, 8 `number`, 23 other types |
+| Properties with `Code: 'TBD'` | 2 |
+| Properties with a live `useNullCDE` | 20 |
+| `Req: 'No'` / `'Yes'` / undeclared | 157 / 66 / 1 |
 | Relationship ends covered by a `Mul:` | 30 of 30 (27 from relationship-level `Mul:`, 3 from end-level) |
 
-The practical consequence: **only 8 CTDC properties validate against a value list today.** The 147 text and list properties annotated with a CDE accept any value, which is finding 0. Converting the enumerated ones to `Enum:` references is the main versioning work ahead, governed by Section 4.4.
+The practical consequence: **23 CTDC properties declare a value list in the model (9 literal, 14 by reference).** Another 138 text and list properties name a CDE in `Term:` only. The Portal already validates those whose CDE has a list, but the model does not declare it (finding 0). Converting them to `Enum:` references naming the same CDE is MINOR (Section 4.4).
 
 ---
 
@@ -419,7 +433,7 @@ The practical consequence: **only 8 CTDC properties validate against a value lis
 
 These are conventions, not deductions. Agree to them explicitly rather than inheriting them from a document.
 
-1. **The value-source rule** (Section 4.4): changing which list validates is MAJOR unless the coverage check proves no data is lost; that applies to `Term`-only properties converted to `Enum:` references.
+1. **The value-source rule** (Section 4.4): changing which list validates is MAJOR unless the coverage check proves no data is lost. Converting a `Term`-only CDE property to an `Enum:` naming the same CDE does not change the list, so it is MINOR.
 2. **A later caDSR CDE version in an `Enum:` reference is treated like a new list**, because caDSR versions CDEs when values are removed.
 3. **`Term:` changes are MINOR** (meaning metadata), **MAJOR when they redefine the property.**
 4. **The residual tightening is accepted with a release-note line** when the coverage check passes.

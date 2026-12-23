@@ -1,5 +1,17 @@
 ## Release Notes - Clinical and Translational Data Commons (CTDC)
 
+# Data Model version 5.0.0
+* **Breaking change**: Every participant must now be linked to a consent group. `participant.tsv` must include `consent_group.consent_group_id` on every row, pointing to a consent group in the same submission or one already loaded for the study. A study's first submission must therefore include `consent_group.tsv`.
+* 62 properties now name their caDSR CDE as their value source in `Enum:` instead of declaring a `Type:`, which makes the model conform to the Model Description Format (MDF). Accepted values are unchanged: the Submission Portal already validated these properties against the same CDEs through their `Term:` entries.
+* `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2, as intended in 4.10.0. In 4.10.0 the caDSR CDE in its `Term:` (16464896, 20 values) took precedence over the EDP; that `Term:` is removed.
+* `assay_category` (caDSR CDE 17137242 v1, Assay Type Category) now also accepts the standard caDSR null values.
+* `assay_type` now validates against caDSR CDE 17900142 v1 (Assay Type), which replaces CDE 7789196 v2, and also accepts the standard caDSR null values. Commercial product names are no longer assay types; they go in `assay_name`. No assay data has been submitted to CTDC.
+* Adds the optional property `assay_name` to the `assay` node, validated against caDSR CDE 17910869 v1 (Assay Name), for the commercial assay product, kit, or platform used.
+* Adds `Not Specified` as a permissible value for `specimen_type`.
+* Identifier properties: standardizes the descriptions of record identifiers, and links `assay_record_id`, `cohort_record_id`, `immune_assay_record_id`, `sequencing_assay_record_id`, `tissue_imaging_assay_record_id`, and `consent_group_id` to caDSR CDE 14822135 (Data Record Link Unique Identifier). Accepted values are unchanged.
+* Removes placeholder CDE entries from `dates_of_conduct` and `crdc_id`. Accepted values are unchanged.
+* Updates CDE names in `Term:` entries to match their current caDSR names, and corrects the `tissue_category` description. Accepted values are unchanged.
+
 # Data Model version 4.10.0
 * `ctep_disease_term` now validates against CRDC EDP CRDC0010 version 2 (CTEP SDC v10 disease terms plus standard null values) instead of accepting free text. Values already loaded for CMB are being remapped to these terms before the next data load.
 * Includes the 4.9.0 changes below, which were not released separately.

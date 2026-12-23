@@ -3,7 +3,7 @@
 # Lower case names are labels for the entities
 Handle: CTDC
 
-Version: v4.10.0
+Version: v5.0.0
 
 Nodes:
   # node:
@@ -388,6 +388,7 @@ Nodes:
       - assay_record_id 
       - assay_category 
       - assay_type
+      - assay_name
       - qc_status
       - crdc_id
   next_generation_sequencing_assay:
@@ -565,6 +566,7 @@ Relationships:
       #   Dst: participant
       - Src: participant
         Dst: consent_group
+        Req: true
     Props: null
   #of_specimen:
     #Mul: many_to_one
