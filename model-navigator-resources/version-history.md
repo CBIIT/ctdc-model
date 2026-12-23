@@ -16,7 +16,7 @@
 * **Value sources declared in the model**: 62 properties now name their caDSR CDE as their value source in `Enum:` instead of declaring a `Type:`, which makes the model conform to the Model Description Format (MDF). Accepted values are unchanged: the Submission Portal already validated these properties against the same CDEs through their `Term:` entries.
 * **Identifier properties**: Standardizes the descriptions of record identifiers, and links `assay_record_id`, `cohort_record_id`, `immune_assay_record_id`, `sequencing_assay_record_id`, `tissue_imaging_assay_record_id`, and `consent_group_id` to caDSR CDE 14822135 (Data Record Link Unique Identifier). Accepted values are unchanged.
 
-### 🐛 Bug Fixes
+### 📝 Corrections
 * **Placeholder CDEs**: Removes placeholder CDE entries from `dates_of_conduct` and `crdc_id`. Accepted values are unchanged.
 * **CDE names**: Updates CDE names in `Term:` entries to match their current caDSR names, and corrects the `tissue_category` description. Accepted values are unchanged.
 
