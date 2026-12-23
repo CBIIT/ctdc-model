@@ -740,7 +740,7 @@ def main():
             vr += [""]
         if rec["pending"]:
             vr += [f"Pending evidence ({len(rec['pending'])} changes): run not_in_api.cypher in Memgraph, save the results with --graph-json, and re-run. See changes.csv.", ""]
-        vr += ["Breaking-change lines for version-history.md: one per MAJOR item above (Rulebook 6.5).", ""]
+        vr += ["version-history.md: list each MAJOR item above under the Breaking Changes heading (Contribution SOP, Section 5, step 2).", ""]
     md = ["# CTDC Enum coverage check", "", *vr,
           f"* Converted properties: {len(report)}",
           *[f"* {k}: {counts[k]}" for k in sorted(counts)],

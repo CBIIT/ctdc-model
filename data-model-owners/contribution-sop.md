@@ -34,7 +34,7 @@ Most changes touch more than one file. Update them together in the same pull req
 |---|---|
 | `model-desc/ctdc_model_properties_file.yaml` | Adding or changing a property: description, type, `Enum:`, caDSR `Term:` binding, `Req` |
 | `model-desc/ctdc_model_file.yaml` | Adding a property to a node's `Props:` list, adding a node or relationship, and the `Version:` line at release time |
-| `model-navigator-resources/version-history.md` | Every release: what changed and why, with a **Breaking change** line for anything MAJOR |
+| `model-navigator-resources/version-history.md` | Every release: what changed and why, with anything MAJOR under 💥 Breaking Changes (Section 5, step 2) |
 | Other `model-navigator-resources/` files | Only when the change affects how the model is displayed or how submitters prepare files |
 
 A property defined in the properties file but missing from a node's `Props:` list passes validation and **does not appear** in the Navigator or the submission template.
@@ -51,7 +51,7 @@ A property defined in the properties file but missing from a node's `Props:` lis
    | `Data Model Tooling:` | Changes under `data-model-owners/` only, such as the owner tools and these owner documents, with no model change and no version bump |
    | `Data Model Release:` | Releasing a version: the release notes, the `develop` to `prod` pull request, the tag, and verification (Section 5). One ticket per release, for example `Data Model Release: 5.0.0` |
 
-   Example: `Data Model Tooling: Count NullCDE values as allowed in the coverage check`. The PR title then puts the ticket number in front: `CTDC-####: Data Model Tooling: <brief description>`.
+   Example: `Data Model Tooling: Count NullCDE values as allowed in the coverage check`. The prefix belongs in Jira only. The PR title is the ticket number and a short description of what was done, for example `CTDC-2410: Count NullCDE values as allowed` (step 8).
 
 2. **Start from an up-to-date `develop`:**
 
@@ -125,7 +125,7 @@ flowchart TD
 
 **The tag is the release.** Stage and Prod do not change when `develop` merges into `prod`, so validate them after tagging, not before.
 
-**Track each release on its own ticket.** Create a General Task titled `Data Model Release: <version>` under the CTDC Internal Data Modeling epic, and add a Relates link to every ticket the release ships. Name the release-notes pull request (step 2) and the release pull request (step 3) after that ticket, for example `CTDC-####: Data Model Release: Finalize 5.0.0 release notes`.
+**Track each release on its own ticket.** Create a General Task titled `Data Model Release: <version>` under the CTDC Internal Data Modeling epic, and add a Relates link to every ticket the release ships. Put that ticket's number on the release-notes pull request (step 2) and the release pull request (step 3), for example `CTDC-####: Finalize 5.0.0 release notes` and `CTDC-####: Data Model Release 5.0 to prod`.
 
 1. **Decide the version number.** Diff `develop` against the last release tag and classify the net change with the [Versioning Rulebook](./versioning-rulebook.md):
 
@@ -140,13 +140,37 @@ flowchart TD
 
    The `Version:` line is what the Portal displays. The release-notes entry is what users read in the Navigator's version history. They must name the same number.
 
+   **Release notes layout.** The entry follows the layout of the CTDC software release notes in `CBIIT/crdc-ctdc-starter-kit`, so data model and application releases read the same way. Group the items under these headings, in this order, and leave out any heading with nothing under it:
+
+   | Heading | What goes there |
+   |---|---|
+   | `### 💥 Breaking Changes` | Every MAJOR-class item: what submitters must change, or what stops validating (Rulebook, Section 6) |
+   | `### ✨ New Properties and Nodes` | Properties, nodes, and relationships added |
+   | `### 🛠️ Improvements` | Changes to value lists, value sources, null values, requiredness, and other changes to what validates that are not breaking |
+   | `### 📝 Corrections` | Fixes to names, descriptions, CDE annotations, and placeholders that do not change what validates |
+   | `### ⚠️ Known Limitations` | Anything in this release that does not work as expected yet, such as a Navigator display problem |
+
+   Write each item as `* **<Label>**: <one or two plain sentences>`, naming the property in backticks and the CDE or EDP with its version. A line of context that applies to the whole release, such as "Includes the 4.9.0 changes below, which were not released separately", goes under the version heading, above the sections:
+
+   ```markdown
+   # Data Model version 5.0.0
+
+   ### 💥 Breaking Changes
+   * **Consent group required**: Every participant must now be linked to a consent group. ...
+
+   ### ✨ New Properties and Nodes
+   * **Assay name**: Adds the optional property `assay_name` to the `assay` node, validated against caDSR CDE 17910869 v1 (Assay Name). ...
+   ```
+
+   Leave out work that does not change the model, such as owner documents and tooling; the pull request list in the GitHub Release (step 6) covers it.
+
 3. **Open a pull request from `develop` into `prod`**, using the release checklist in the Rulebook as the description. Review it like any other PR.
 
    **The CI workflow does not currently run on pull requests into `prod`.** Its triggers list `develop`, `main`, and `master`, and this repository has no `main` or `master`. Until `prod` is added to the workflow triggers, the reviewer must run the local validation in Section 8 against `develop` and say so in the PR.
 
 4. **Merge into `prod`.**
 
-5. **Tag the merge commit on `prod`** with exactly the YAML version, without a `v` and without any suffix:
+5. **Tag the merge commit on `prod`** with exactly the YAML version, without a `v` and without any suffix. Tag **Monday to Thursday, before 12:30 PM Central**: MDB loads new tags in a daily job and promotes them nightly, so a tag pushed after that time, or on a Friday, reaches STS a day or more later (step 7):
 
    ```bash
    git checkout prod && git pull origin prod
@@ -157,7 +181,13 @@ flowchart TD
 
    Never move, delete, or reuse a tag. If a release is wrong, fix it in a new version.
 
-6. **Create a GitHub Release** for the tag and paste the release notes. The Portal does not read GitHub Releases; they are for people.
+6. **Create a GitHub Release** for the tag. The Portal does not read GitHub Releases; they are for people.
+   * *Title*: `CTDC Data Model v.<version>`, for example `CTDC Data Model v.5.0.0`. The application releases use `CTDC v.<version>`, so the words "Data Model" keep the two apart.
+   * *Body*, in this order:
+     1. The heading `# Release Notes - CTDC Data Model ⚕️ 🏥`
+     2. A `## Release Details` table with the rows Model version, Previous release, Release type (MAJOR, MINOR, or PATCH), and Released (the date)
+     3. The sections of the `version-history.md` entry from step 2, unchanged, with `##` headings
+     4. A `## Pull requests` heading, followed by the list from GitHub's **Generate release notes** button and its Full Changelog link
 
 7. **Verify Stage and Prod** (Owner's Guide, Section 9). The model reaches the Navigator within the hour; its permissible values arrive only after MDB loads the tag (a daily job) and promotes it (nightly), so a tag pushed late in the day may not have values until the next morning. Do not announce the release until `cache/content.json` on both the `stage` and `prod` branches of `CBIIT/crdc-datahub-models` shows the new version **and** STS returns values for the changed properties. If a submission is waiting on the release, tell the submitter that their submission must be switched to the new model version, which resets its validation status (Owner's Guide, Section 6.3).
 
@@ -166,7 +196,7 @@ Do not merge `prod` back into `develop` after a release. `develop` already holds
 ## 6. Pull request checklist
 
 - [ ] Jira ticket linked; changes limited to that ticket's scope
-- [ ] PR title follows `CTDC-####: <prefix>: <brief description>`, using the ticket's summary prefix (Section 4, step 1); commit messages carry the ticket number
+- [ ] PR title is `CTDC-####: <short description of what was done>`, without the Jira summary prefix; commit messages carry the ticket number
 - [ ] New properties appear in both the properties file and a node's `Props:` list
 - [ ] No new files under `model-desc/` or `model-navigator-resources/` other than model and Navigator files
 - [ ] No `Code: 'TBD'`
