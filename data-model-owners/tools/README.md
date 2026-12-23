@@ -15,7 +15,7 @@ Run this on any model change that moves a property to a value list (`Type:` to `
 It answers two questions per property:
 
 1. **Does CTDC hold any data for it?** If not, escape hatch 1 applies (Rulebook Section 6).
-2. **If it does, is every value in the data inside the new list?** If so, escape hatch 2 applies (the Section 4.4 coverage check).
+2. **If it does, is every value in the data inside the new list?** If so, escape hatch 2 applies (the Section 4.4 coverage check). If not, escape hatch 3 applies when every study holding the values is closed: the `studies` column in `coverage.csv` names them.
 
 It then classifies every change between the last release tag and the branch against the Rulebook, applies the escape hatches the evidence supports, and recommends the next version.
 
